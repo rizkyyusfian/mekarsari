@@ -14,8 +14,8 @@ class AddSupplieridColumn extends Migration
     public function up()
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->unsignedBigInteger('supplier_id');
-            $table->foreign('supplier_id')->references('id')->on('supplier')->after('foto_produk');
+            $table->unsignedBigInteger('supplier_id')->after('foto_produk');
+            $table->foreign('supplier_id')->references('id')->on('suppliers');
         });
     }
 

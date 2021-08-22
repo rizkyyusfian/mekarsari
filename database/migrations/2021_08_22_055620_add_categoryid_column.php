@@ -14,8 +14,8 @@ class AddCategoryidColumn extends Migration
     public function up()
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->unsignedBigInteger('category_id');
-            $table->foreign('category_id')->references('id')->on('categories')->after('foto_produk');
+            $table->unsignedBigInteger('category_id')->after('foto_produk');
+            $table->foreign('category_id')->references('id')->on('categories');
         });
     }
 
