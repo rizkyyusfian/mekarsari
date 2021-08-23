@@ -17,6 +17,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+//AUTH
 Auth::routes();
-
 Route::get('/home', 'HomeController@index')->name('home');
+
+//ROUTE LAYOUT BACKEND TEMPLATE
+Route::get('/layoutsbackend', function() {
+    return view('layoutsbackend.sbadmin2');
+});
