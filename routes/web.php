@@ -25,3 +25,9 @@ Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/layoutsbackend', function() {
     return view('layoutsbackend.sbadmin2');
 });
+
+
+//ROUTE FRONTEND BACKEND TEMPLATE
+Route::get('/layoutsfrontend', function() {
+    return view('layoutsfrontend.tmart');
+});
