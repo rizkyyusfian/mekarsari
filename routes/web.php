@@ -31,3 +31,9 @@ Route::get('/layoutsbackend', function() {
 Route::get('/layoutsfrontend', function() {
     return view('layoutsfrontend.tmart');
 });
+
+//ROUTE PRODUCT
+Route::resource('products', 'ProductController');
+
+//ROUTE SUPPLIER
+Route::resource('suppliers', 'SupplierController');
