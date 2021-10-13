@@ -21,19 +21,26 @@ Route::get('/', function () {
 Auth::routes();
 Route::get('/home', 'HomeController@index')->name('home');
 
+
+
+
 //ROUTE LAYOUT BACKEND TEMPLATE
 Route::get('/layoutsbackend', function() {
     return view('layoutsbackend.sbadmin2');
 });
-
 
 //ROUTE FRONTEND BACKEND TEMPLATE
 Route::get('/layoutsfrontend', function() {
     return view('layoutsfrontend.tmart');
 });
 
+
+
+
 //ROUTE PRODUCT
 Route::resource('products', 'ProductController');
 
 //ROUTE SUPPLIER
 Route::resource('suppliers', 'SupplierController');
+Route::post('/supplier/EditForm','SupplierController@EditForm')->name('supplier.EditForm');
+Route::post('/supplier/deleteData','SupplierController@deleteData')->name('supplier.deleteData');

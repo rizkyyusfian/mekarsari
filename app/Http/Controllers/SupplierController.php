@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Supplier;
 use Illuminate\Http\Request;
+use DB;
 
 class SupplierController extends Controller
 {
@@ -24,7 +25,7 @@ class SupplierController extends Controller
      */
     public function create()
     {
-        //
+        return view("supplier.create");
     }
 
     /**
@@ -35,7 +36,22 @@ class SupplierController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = new Supplier();
+
+        //NAMA + ALAMAT
+        $data->nama_supplier = $request->get('nama');
+        $data->alamat_supplier = $request->get('alamat');
+
+        //Foto
+        $file=$request->file('foto');
+        $imgFolder = 'data_mekarsari/image/supplier';
+        $extension = $request->file('foto')->extension();
+        $imgFile=time()."_".$request->get('nama').".".$extension;
+        $file->move($imgFolder,$imgFile);
+        $data->foto_supplier=$imgFile;
+        $data->save();
+
+        return redirect()->route('suppliers.index')->with('status', 'Data Supplier Berhasil ditambahkan');
     }
 
     /**
@@ -69,7 +85,20 @@ class SupplierController extends Controller
      */
     public function update(Request $request, Supplier $supplier)
     {
-        //
+        $supplier->nama_supplier=$request->get('nama');
+        $supplier->alamat_supplier=$request->get('alamat');
+
+        //Foto
+        $file=$request->file('foto');
+        $imgFolder = 'data_mekarsari/image/supplier';
+        $extension = $request->file('foto')->extension();
+        $imgFile=time()."_".$request->get('nama').".".$extension;
+        $file->move($imgFolder,$imgFile);
+        $supplier->foto_supplier=$imgFile;
+
+        $supplier->save();
+
+        return redirect()->route('suppliers.index')->with('status', 'Supplier Updated');
     }
 
     /**
@@ -81,5 +110,14 @@ class SupplierController extends Controller
     public function destroy(Supplier $supplier)
     {
         //
+    }
+
+    public function EditForm(Request $request)
+    {
+        $id=$request->get("id");
+        $data=Supplier::find($id);
+        return response()->json(array(
+            'status'=>'oke',
+            'msg'=>view('supplier.EditForm',compact('data'))->render()),200);
     }
 }
