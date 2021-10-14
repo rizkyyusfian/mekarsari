@@ -84,21 +84,18 @@
                     @foreach($data as $d)
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
                         <td>{{$d->id}}</td>
-                        <td class="editable" id="td-nama_supplier-{{$d->id}}">{{$d->nama_supplier}}</td>
-                        <td class="editable" id="td-alamat_supplier-{{$d->id}}">{{$d->alamat_supplier}}</td>
+                        <td>{{$d->nama_supplier}}</td>
+                        <td>{{$d->alamat_supplier}}</td>
                         <td><img src="{{asset('data_mekarsari/image/supplier/'.$d->foto_supplier)}}" height='40px'/></td>
                         <td>
                             <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-warning" onclick="EditForm({{ $d->id }})">Edit</a>
                         </td>
                         <td>
-                        @can('delete-permission')
                             <form role="form" method="POST" action="{{ url('suppliers/'.$d->id) }}">
                                 @csrf
                                 @method('DELETE')
-                                <input type="submit" value="Delete" class="btn btn-xs btn-danger" onclick="if(!confirm('are you sure to delete this record ?')) return false">
-                                <a class='btn btn-xs btn-danger' onclick="if(confirm('apakah anda yakin?')) deleteDataRemoveTR({{$d->id}})">delete 2</a>
+                                <input type="submit" value="Delete" class="btn btn-xs btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false">
                             </form>
-                        @endcan
                         </td>
                     </tr>
                     @endforeach

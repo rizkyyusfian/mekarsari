@@ -88,7 +88,7 @@ class SupplierController extends Controller
         $supplier->nama_supplier=$request->get('nama');
         $supplier->alamat_supplier=$request->get('alamat');
 
-        //Foto
+        //EDIT FOTO
         $file=$request->file('foto');
         $imgFolder = 'data_mekarsari/image/supplier';
         $extension = $request->file('foto')->extension();
@@ -109,7 +109,14 @@ class SupplierController extends Controller
      */
     public function destroy(Supplier $supplier)
     {
-        //
+        //DELETE FOTO
+        // $foto_supplier = DB::table('suppliers')->select('foto_supplier')->where('id', $supplier)->get();
+        // unlink('data_mekarsari/image/supplier/'.$foto_supplier);
+        $supplier->delete();
+        return redirect()->route('suppliers.index')->with('status', 'Supplier Deleted');
+
+        $msg = "Failed to delete data. Id used as Foreign Key";
+        return redirect()->route('suppliers.index')->with('error', $msg);
     }
 
     public function EditForm(Request $request)

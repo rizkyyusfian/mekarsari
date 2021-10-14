@@ -43,4 +43,3 @@ Route::resource('products', 'ProductController');
 //ROUTE SUPPLIER
 Route::resource('suppliers', 'SupplierController');
 Route::post('/supplier/EditForm','SupplierController@EditForm')->name('supplier.EditForm');
-Route::post('/supplier/deleteData','SupplierController@deleteData')->name('supplier.deleteData');
