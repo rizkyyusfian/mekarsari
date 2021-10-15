@@ -43,3 +43,7 @@ Route::resource('products', 'ProductController');
 //ROUTE SUPPLIER
 Route::resource('suppliers', 'SupplierController');
 Route::post('/supplier/EditForm','SupplierController@EditForm')->name('supplier.EditForm');
+
+//ROUTE CATEGORY
+Route::resource('categories', 'CategoryController');
+Route::post('/category/EditForm','CategoryController@EditForm')->name('category.EditForm');
