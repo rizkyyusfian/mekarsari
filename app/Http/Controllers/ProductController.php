@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Product;
+use App\Supplier;
+use App\Category;
 use Illuminate\Http\Request;
+use DB;
 
 class ProductController extends Controller
 {
@@ -14,7 +17,11 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        $data=Product::all();
+        $cat=Category::all();
+        $sup=Supplier::all();
+        
+        return view('product.index',compact("data", "cat", "sup"));
     }
 
     /**
@@ -24,7 +31,9 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        $cat=Category::all();
+        $sup=Supplier::all();
+        return view("product.create", compact('cat', 'sup'));
     }
 
     /**
@@ -35,7 +44,25 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = new Product();
+
+        //NAMA + ALAMAT + STOK
+        $data->nama_produk = $request->get('nama');
+        $data->harga_produk = $request->get('harga');
+        $data->stok_produk = $request->get('stok');
+        $data->category_id = $request->get('category_id');
+        $data->supplier_id = $request->get('supplier_id');
+
+        //Foto
+        $file=$request->file('foto');
+        $imgFolder = 'data_mekarsari/image/product';
+        $extension = $request->file('foto')->extension();
+        $imgFile=time()."_".$request->get('nama').".".$extension;
+        $file->move($imgFolder,$imgFile);
+        $data->foto_produk=$imgFile;
+        $data->save();
+
+        return redirect()->route('products.index')->with('status', 'Data Produk Berhasil ditambahkan');
     }
 
     /**
@@ -69,7 +96,24 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        //
+         // dd($request);
+         $product->nama_produk=$request->get('nama');
+         $product->harga_produk=$request->get('harga');
+         $product->stok_produk=$request->get('stok');
+         $product->category_id = $request->get('category_id');
+         $product->supplier_id = $request->get('supplier_id');
+ 
+         //EDIT FOTO
+        $file=$request->file('foto');
+        $imgFolder = 'data_mekarsari/image/product';
+        $extension = $request->file('foto')->extension();
+        $imgFile=time()."_".$request->get('nama').".".$extension;
+        $file->move($imgFolder,$imgFile);
+        $product->foto_produk=$imgFile;
+ 
+         $product->save();
+ 
+         return redirect()->route('products.index')->with('status', 'Product Updated');
     }
 
     /**
@@ -80,6 +124,22 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        //DELETE FOTO
+        $product->delete();
+        return redirect()->route('products.index')->with('status', 'Product Deleted');
+
+        $msg = "Failed to delete data. Id used as Foreign Key";
+        return redirect()->route('products.index')->with('error', $msg);
+    }
+
+    public function EditForm(Request $request)
+    {
+        $id=$request->get("id");
+        $data=Product::find($id);
+        $cat=Category::all();
+        $sup=Supplier::all();
+        return response()->json(array(
+            'status'=>'oke',
+            'msg'=>view('product.EditForm',compact('data','cat','sup'))->render()),200);
     }
 }

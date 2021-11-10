@@ -15,7 +15,7 @@
                 <label>Image</label>
                 <input type="file" value="" name="foto" class="form-control" id="foto" placeholder="Gambar" onchange="document.getElementById('e1output').src = window.URL.createObjectURL(this.files[0])">
             </div>
-            <img id="e1output" src="{{asset('image/product/'.$data->gambar_produk)}}" width="200px" height="200px">
+            <img id="e1output" src="{{asset('data_mekarsari/image/category/'.$data->foto_kategori)}}" width="200px" height="200px">
       </div>
     </div>
 </div>

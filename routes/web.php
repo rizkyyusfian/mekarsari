@@ -39,6 +39,7 @@ Route::get('/layoutsfrontend', function() {
 
 //ROUTE PRODUCT
 Route::resource('products', 'ProductController');
+Route::post('/product/EditForm','ProductController@EditForm')->name('product.EditForm');
 
 //ROUTE SUPPLIER
 Route::resource('suppliers', 'SupplierController');
