@@ -14,6 +14,11 @@
       <label>Alamat</label>
       <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address"></textarea>
     </div>
+    <div class="form-group">
+      <label >Telepon</label>
+      <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" required>
+    </div>
+
 
     <div class="form-group">
       <label>Foto</label>

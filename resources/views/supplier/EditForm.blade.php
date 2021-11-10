@@ -16,6 +16,10 @@
                 <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address">{{$data->alamat_supplier}}</textarea>
             </div>
             <div class="form-group">
+                <label >Telepon</label>
+                <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" required>
+            </div>
+            <div class="form-group">
                 <label>Image</label>
                 <input type="file" value="" name="foto" class="form-control" id="foto" placeholder="Gambar" onchange="document.getElementById('e1output').src = window.URL.createObjectURL(this.files[0])">
             </div>

@@ -17,6 +17,7 @@ class CreateSuppliersTable extends Migration
             $table->id();
             $table->string('nama_supplier');
             $table->string('alamat_supplier');
+            $table->bigInteger('telepon_supplier');
             $table->string('foto_supplier');
             $table->timestamps();
         });

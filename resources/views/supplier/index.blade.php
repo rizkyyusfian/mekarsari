@@ -35,6 +35,10 @@
                             <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address"></textarea>
                         </div>
                         <div class="form-group">
+                            <label >Telepon</label>
+                            <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" required>
+                        </div>
+                        <div class="form-group">
                             <label>Foto</label>
                             <input type="file" value="" name="foto" class="form-control" id="foto" placeholder="Gambar" onchange="document.getElementById('output').src = window.URL.createObjectURL(this.files[0])" required>
                         </div>
@@ -75,6 +79,7 @@
                         <th>Id</th>
                         <th>Nama</th>
                         <th>Alamat</th>
+                        <th>Telepon</th>
                         <th>Foto</th>
                         <th>Edit</th>
                         <th>Delete</th>
@@ -86,6 +91,7 @@
                         <td>{{$d->id}}</td>
                         <td>{{$d->nama_supplier}}</td>
                         <td>{{$d->alamat_supplier}}</td>
+                        <td>{{$d->telepon_supplier}}</td>
                         <td><img src="{{asset('data_mekarsari/image/supplier/'.$d->foto_supplier)}}" height='40px'/></td>
                         <td>
                             <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-warning" onclick="EditForm({{ $d->id }})">Edit</a>

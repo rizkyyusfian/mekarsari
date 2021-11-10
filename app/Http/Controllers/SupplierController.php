@@ -41,6 +41,7 @@ class SupplierController extends Controller
         //NAMA + ALAMAT
         $data->nama_supplier = $request->get('nama');
         $data->alamat_supplier = $request->get('alamat');
+        $data->telepon_supplier = $request->get('telepon');
 
         //Foto
         $file=$request->file('foto');
@@ -87,6 +88,7 @@ class SupplierController extends Controller
     {
         $supplier->nama_supplier=$request->get('nama');
         $supplier->alamat_supplier=$request->get('alamat');
+        $supplier->telepon_supplier=$request->get('telepon');
 
         //EDIT FOTO
         $file=$request->file('foto');
