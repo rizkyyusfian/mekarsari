@@ -48,3 +48,6 @@ Route::post('/supplier/EditForm','SupplierController@EditForm')->name('supplier.
 //ROUTE CATEGORY
 Route::resource('categories', 'CategoryController');
 Route::post('/category/EditForm','CategoryController@EditForm')->name('category.EditForm');
+Auth::routes();
+
+Route::get('/home', 'HomeController@index')->name('home');
