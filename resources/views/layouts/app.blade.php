@@ -9,6 +9,10 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
+    <!-- Bootstrap core JavaScript-->
+    <script src="{{ asset('asset_backend/vendor/jquery/jquery.min.js') }}"></script>
+    {{-- <script src="{{ asset('asset_backend/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script> --}}
+
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
 
@@ -84,9 +88,7 @@
         </main>
     </div>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="{{ asset('asset_backend/vendor/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('asset_backend/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    
 
     <!-- Core plugin JavaScript-->
     <script src="{{ asset('asset_backend/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
