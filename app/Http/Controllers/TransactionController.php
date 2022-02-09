@@ -14,6 +14,24 @@ class TransactionController extends Controller
      */
     public function index()
     {
+        $produk = Produk::orderBy('nama_produk')->get();
+        $member = Member::orderBy('nama')->get();
+        $diskon = Setting::first()->diskon ?? 0;
+
+        // Cek apakah ada transaksi yang sedang berjalan
+        if ($id_penjualan = session('id_penjualan')) {
+            $penjualan = Penjualan::find($id_penjualan);
+            $memberSelected = $penjualan->member ?? new Member();
+
+            return view('penjualan_detail.index', compact('produk', 'member', 'diskon', 'id_penjualan', 'penjualan', 'memberSelected'));
+        } else {
+            if (auth()->user()->level == 1) {
+                return redirect()->route('transaksi.baru');
+            } else {
+                return redirect()->route('home');
+            }
+        }
+        
         return view('transaction.index');
     }
 

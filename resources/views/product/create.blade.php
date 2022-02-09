@@ -17,9 +17,13 @@
               <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" required>
           </div>
           <div class="form-group">
-              <label>Harga</label>
-              <input type="number" class="form-control" id='harga' name='harga' placeholder="Type your phone number" required>
+              <label>Harga Beli</label>
+              <input type="number" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your phone number" required>
           </div>
+          <div class="form-group">
+            <label>Harga Jual</label>
+            <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your phone number" required>
+        </div>
           <div class="form-group">
               <label >Stok</label>
               <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your phone number" required>

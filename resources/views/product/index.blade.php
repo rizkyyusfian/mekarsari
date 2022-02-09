@@ -31,8 +31,12 @@
                             <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" required>
                         </div>
                         <div class="form-group">
-                            <label>Harga</label>
-                            <input type="number" class="form-control" id='harga' name='harga' placeholder="Type your phone number" required>
+                            <label>Harga Beli</label>
+                            <input type="number" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your buy price" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Harga Jual</label>
+                            <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your sell price" required>
                         </div>
                         <div class="form-group">
                             <label >Stok</label>
@@ -96,7 +100,8 @@
                     <tr style="text-align: center;">
                         <th>Id</th>
                         <th>Nama</th>
-                        <th>Harga</th>
+                        <th>Harga Beli</th>
+                        <th>Harga Jual</th>
                         <th>Stok</th>
                         <th>Supplier</th>
                         <th>Kategori</th>
@@ -110,7 +115,8 @@
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
                         <td>{{$d->id}}</td>
                         <td>{{$d->nama_produk}}</td>
-                        <td>{{$d->harga_produk}}</td>
+                        <td>{{$d->harga_produk_beli}}</td>
+                        <td>{{$d->harga_produk_jual}}</td>
                         <td>{{$d->stok_produk}}</td>
                         <td>{{$d->Supplier->nama_supplier}}</td>
                         <td>{{$d->Category->nama_kategori}}</td>

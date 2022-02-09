@@ -16,10 +16,8 @@ class CreateProductsTable extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('nama_produk');
-            $table->double('harga_produk',8,2);
-            $table->integer('harga_beli');
-            $table->tinyInteger('diskon')->default(0);
-            $table->integer('harga_jual');
+            $table->double('harga_produk_beli',8,2);
+            $table->double('harga_produk_jual',8,2);
             $table->integer('stok_produk');
             $table->string('foto_produk');
             $table->timestamps();
