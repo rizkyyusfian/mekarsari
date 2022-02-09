@@ -9,7 +9,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Dashboard</title>
+    <title>Mekar Sari</title>
 
     <!-- Custom fonts for this template-->
     <link href="{{ asset('asset_backend/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
@@ -20,6 +20,8 @@
     <!-- Custom styles for this template-->
     <link href="{{ asset('asset_backend/css/sb-admin-2.min.css')}}" rel="stylesheet">
     @yield('javascript')
+    @yield('customstyle')
+    @stack('css')
 </head>
 
 <body id="page-top">
@@ -82,7 +84,7 @@
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="utilities-color.html">Kasir</a>
+                        <a class="collapse-item" href="{{ route('transactions.index') }}">Kasir</a>
                         <a class="collapse-item" href="utilities-border.html">Laporan Penjualan</a>
                     </div>
                 </div>
@@ -247,9 +249,10 @@
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/jquery.dataTables.min.js')}}"></script>
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/dataTables.bootstrap4.min.js')}}"></script>
     <script>
-    jQuery(document).ready(function() {    
-        $('#myTable').DataTable();
-    });
+        jQuery(document).ready(function() {    
+            $('#myTable').DataTable();
+        });
     </script>
+    @stack('scripts')
 </body>
 </html>

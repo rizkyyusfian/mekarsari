@@ -48,6 +48,13 @@ Route::post('/supplier/EditForm','SupplierController@EditForm')->name('supplier.
 //ROUTE CATEGORY
 Route::resource('categories', 'CategoryController');
 Route::post('/category/EditForm','CategoryController@EditForm')->name('category.EditForm');
-Auth::routes();
+// Auth::routes();
+
+//ROUTE TRANSACTION
+Route::resource('transactions', 'TransactionController');
+Route::get('/transaksi/{id}/data', [TransactionController::class, 'data'])->name('transaksi.data');
+Route::get('/transaksi/loadform/{diskon}/{total}/{diterima}', [TransactionController::class, 'loadForm'])->name('transaksi.load_form');
+Route::resource('/transaksi', TransactionController::class)
+            ->except('create', 'show', 'edit');
 
 Route::get('/home', 'HomeController@index')->name('home');

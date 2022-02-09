@@ -17,6 +17,9 @@ class CreateProductsTable extends Migration
             $table->id();
             $table->string('nama_produk');
             $table->double('harga_produk',8,2);
+            $table->integer('harga_beli');
+            $table->tinyInteger('diskon')->default(0);
+            $table->integer('harga_jual');
             $table->integer('stok_produk');
             $table->string('foto_produk');
             $table->timestamps();
