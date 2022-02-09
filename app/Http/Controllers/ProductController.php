@@ -48,7 +48,8 @@ class ProductController extends Controller
 
         //NAMA + ALAMAT + STOK
         $data->nama_produk = $request->get('nama');
-        $data->harga_produk = $request->get('harga');
+        $data->harga_produk_beli = $request->get('hargabeli');
+        $data->harga_produk_jual = $request->get('hargajual');
         $data->stok_produk = $request->get('stok');
         $data->category_id = $request->get('category_id');
         $data->supplier_id = $request->get('supplier_id');
@@ -98,7 +99,8 @@ class ProductController extends Controller
     {
          // dd($request);
          $product->nama_produk=$request->get('nama');
-         $product->harga_produk=$request->get('harga');
+         $product->harga_produk_beli=$request->get('hargabeli');
+         $product->harga_produk_jual=$request->get('hargajual');
          $product->stok_produk=$request->get('stok');
          $product->category_id = $request->get('category_id');
          $product->supplier_id = $request->get('supplier_id');
