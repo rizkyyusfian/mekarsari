@@ -8,13 +8,14 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^7.2.5",
+        "php": "^7.2.5||^8.0",
         "fideloper/proxy": "^4.2",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^6.3",
         "laravel/framework": "^7.24",
         "laravel/tinker": "^2.0",
-        "laravel/ui": "2.4"
+        "laravel/ui": "2.4",
+        "yajra/laravel-datatables-oracle": "~9.0"
     },
     "require-dev": {
         "facade/ignition": "^2.0",
@@ -37,10 +38,14 @@
         "psr-4": {
             "App\\": "app/"
         },
+        "files": [
+            "app/Http/Helpers/helpers.php"
+        ],
         "classmap": [
             "database/seeds",
             "database/factories"
         ]
+        
     },
     "autoload-dev": {
         "psr-4": {

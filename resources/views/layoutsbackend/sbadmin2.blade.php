@@ -70,6 +70,7 @@
                         <a class="collapse-item" href="{{ route('products.index') }}">Produk</a>
                         <a class="collapse-item" href="{{ route('categories.index') }}">Kategori</a>
                         <a class="collapse-item"href="{{ route('suppliers.index') }}">Supplier</a>
+                        <a class="collapse-item"href="{{ route('customers.index') }}">Customer</a>
                     </div>
                 </div>
             </li>
@@ -84,7 +85,8 @@
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('transactions.index') }}">Kasir</a>
+                        <a class="collapse-item" href="{{ route('buy.index') }}">Buy</a>
+                        <a class="collapse-item" href="{{ route('buydetail.index') }}">Buy Detail</a>
                         <a class="collapse-item" href="utilities-border.html">Laporan Penjualan</a>
                     </div>
                 </div>

@@ -48,13 +48,19 @@ Route::post('/supplier/EditForm','SupplierController@EditForm')->name('supplier.
 //ROUTE CATEGORY
 Route::resource('categories', 'CategoryController');
 Route::post('/category/EditForm','CategoryController@EditForm')->name('category.EditForm');
-// Auth::routes();
 
-//ROUTE TRANSACTION
-Route::resource('transactions', 'TransactionController');
+//ROUTE CUSTOMER
+Route::resource('customers', 'CustomerController');
+Route::post('/customer/EditForm','CustomerController@EditForm')->name('customer.EditForm');
 
-Route::get('/transaksi/{id}/data', [TransactionController::class, 'data'])->name('transaksi.data');
-Route::get('/transaksi/loadform/{diskon}/{total}/{diterima}', [TransactionController::class, 'loadForm'])->name('transaksi.load_form');
-Route::resource('/transaksi', TransactionController::class)->except('create', 'show', 'edit');
+//ROUTE BUY
+Route::resource('/buy', 'BuyController')->except('create');
+Route::get('/buy/data', 'BuyController@data')->name('buy.data');
+Route::get('/buy/{buy}/create', 'BuyController@create')->name('buy.create');
+
+Route::resource('/buydetail', 'BuyDetailController')->except('create', 'show', 'edit');
+Route::get('/buydetail/{id}/data', 'BuyDetailController@data')->name('buydetail.data');
+Route::get('/buydetail/loadform/{total}', 'BuyDetailController@loadForm')->name('buydetail.load_form');
+
 
 Route::get('/home', 'HomeController@index')->name('home');
