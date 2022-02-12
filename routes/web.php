@@ -56,11 +56,15 @@ Route::post('/customer/EditForm','CustomerController@EditForm')->name('customer.
 //ROUTE BUY
 Route::resource('/buy', 'BuyController')->except('create');
 Route::get('/buy/data', 'BuyController@data')->name('buy.data');
-Route::get('/buy/{buy}/create', 'BuyController@create')->name('buy.create');
+Route::get('/buy/{id}/create', 'BuyController@create')->name('buy.create');
+Route::post('/buy/showProducts','BuyController@showProducts')->name('buy.showProducts');
 
 Route::resource('/buydetail', 'BuyDetailController')->except('create', 'show', 'edit');
 Route::get('/buydetail/{id}/data', 'BuyDetailController@data')->name('buydetail.data');
-Route::get('/buydetail/loadform/{total}', 'BuyDetailController@loadForm')->name('buydetail.load_form');
+Route::get('/buydetail/loadform/{diskon}/{total}', 'BuyDetailController@loadForm')->name('buydetail.load_form');
+
+
+
 
 
 Route::get('/home', 'HomeController@index')->name('home');

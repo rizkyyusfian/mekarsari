@@ -27,8 +27,17 @@
                     @csrf
                     <div class="form-body">
                         <div class="form-group">
-                            <label >Nama</label>
+                            <label>Nama</label>
                             <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label >Kategori</label>
+                            <select class="form-control" id='category_id' name='category_id'>
+                            <option value="">Choose</option>
+                            @foreach($cat as $c)
+                            <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
+                            @endforeach
+                            </select>
                         </div>
                         <div class="form-group">
                             <label>Harga Beli</label>
@@ -39,26 +48,12 @@
                             <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your sell price" required>
                         </div>
                         <div class="form-group">
+                            <label>Diskon (%)</label>
+                            <input type="number" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="0">
+                        </div>
+                        <div class="form-group">
                             <label >Stok</label>
                             <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your phone number" required>
-                        </div>
-                        <div class="form-group">
-                            <label >Supplier</label>
-                            <select class="form-control" id='supplier_id' name='supplier_id'>
-                            <option value="">Choose</option>
-                            @foreach($sup as $s)
-                            <option value="{{ $s->id }}">{{ $s->nama_supplier }}</option>
-                            @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label >Kategori</label>
-                            <select class="form-control" id='category_id' name='category_id'>
-                            <option value="">Choose</option>
-                            @foreach($cat as $c)
-                            <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
-                            @endforeach
-                            </select>
                         </div>
                         <div class="form-group">
                             <label>Foto</label>
@@ -99,12 +94,13 @@
                 <thead>
                     <tr style="text-align: center;">
                         <th>Id</th>
+                        <th>Kode</th>
                         <th>Nama</th>
+                        <th>Kategori</th>
                         <th>Harga Beli</th>
                         <th>Harga Jual</th>
+                        <th>Diskon</th>
                         <th>Stok</th>
-                        <th>Supplier</th>
-                        <th>Kategori</th>
                         <th>Foto</th>
                         <th>Edit</th>
                         <th>Delete</th>
@@ -114,12 +110,13 @@
                     @foreach($data as $d)
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
                         <td>{{$d->id}}</td>
+                        <td>{{$d->kode_produk}}</td>
                         <td>{{$d->nama_produk}}</td>
+                        <td>{{$d->Category->nama_kategori}}</td>
                         <td>{{$d->harga_produk_beli}}</td>
                         <td>{{$d->harga_produk_jual}}</td>
+                        <td>{{$d->diskon_produk}}</td>
                         <td>{{$d->stok_produk}}</td>
-                        <td>{{$d->Supplier->nama_supplier}}</td>
-                        <td>{{$d->Category->nama_kategori}}</td>
                         <td><img src="{{asset('data_mekarsari/image/product/'.$d->foto_produk)}}" height='40px'/></td>
                         <td>
                             <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-warning" onclick="EditForm({{ $d->id }})">Edit</a>

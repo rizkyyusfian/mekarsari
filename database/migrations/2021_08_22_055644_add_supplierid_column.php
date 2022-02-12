@@ -13,10 +13,10 @@ class AddSupplieridColumn extends Migration
      */
     public function up()
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->unsignedBigInteger('supplier_id')->after('foto_produk');
-            $table->foreign('supplier_id')->references('id')->on('suppliers');
-        });
+        // Schema::table('products', function (Blueprint $table) {
+        //     $table->unsignedBigInteger('supplier_id')->after('foto_produk');
+        //     $table->foreign('supplier_id')->references('id')->on('suppliers');
+        // });
     }
 
     /**
@@ -26,9 +26,9 @@ class AddSupplieridColumn extends Migration
      */
     public function down()
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropforeign(['supplier_id']);
-            $table->dropColumn('supplier_id');
-        });
+        // Schema::table('products', function (Blueprint $table) {
+        //     $table->dropforeign(['supplier_id']);
+        //     $table->dropColumn('supplier_id');
+        // });
     }
 }

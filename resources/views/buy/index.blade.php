@@ -2,9 +2,9 @@
 
 {{-- @section('title')
     Daftar Pembelian
-@endsection
+@endsection --}}
 
-@section('breadcrumb')
+{{-- @section('breadcrumb')
     @parent
     <li class="active">Daftar Pembelian</li>
 @endsection --}}
@@ -15,70 +15,124 @@
         <div class="box">
             <div class="box-header with-border">
                 <button onclick="addForm()" class="btn btn-success btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Transaksi Baru</button>
-                @empty(! session('id_pembelian'))
+                @empty(! session('id'))
                 <a href="{{ route('buydetail.index') }}" class="btn btn-info btn-xs btn-flat"><i class="fa fa-pencil"></i> Transaksi Aktif</a>
                 @endempty
             </div><br>
             <div class="box-body table-responsive">
-                <table class="table table-stiped table-bordered table-pembelian">
+                <table id="myTable" class="table table-stiped table-bordered table-pembelian">
                     <thead>
                         <th width="5%">No</th>
                         <th>Tanggal</th>
                         <th>Supplier</th>
                         <th>Total Item</th>
                         <th>Total Harga</th>
+                        <th>Diskon</th>
                         <th>Total Bayar</th>
                         <th width="15%"><i class="fa fa-cog"></i></th>
                     </thead>
+                    <tbody>
+                        @foreach($buy as $b)
+                        <tr style="text-align: center;" id="tr_{{ $b->id }}">
+                            <td>{{$b->id}}</td>
+                            <td>{{tanggal_indonesia($b->supplier->created_at, false)}}</td>
+                            <td>{{$b->supplier->nama_supplier}}</td>
+                            <td>{{format_uang($b->total_item)}}</td>
+                            <td>Rp. {{format_uang($b->total_harga)}}</td>
+                            <td>{{$b->diskon}}%</td>
+                            <td>Rp. {{format_uang($b->bayar)}}</td>
+                            <td>
+                                <div class="btn-group">
+                                    <button data-target='#myModal' data-toggle='modal' onclick='showProducts({{ $b->id }})' class="btn btn-xs btn-info btn-flat"><i class="fa fa-eye"></i></button>
+                                    <button onclick="deleteData(route('buy.destroy', {{$b->id}}))" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
                 </table>
             </div>
         </div>
     </div>
 </div>
 
+<!-- MODAL -->
+{{-- <div class="modal fade" id="myModal" tabindex="-1" role="basic" aria-hidden="true">
+<div class="modal-dialog modal-wide">
+    <div class="modal-content" id="showproducts">
+    <div style="text-align: center;">
+        <!--loading animated gif can put here-->
+        <img src="{{ asset('res/loading.gif') }}">
+    </div>
+    </div>
+</div>
+</div> --}}
+
+<!-- MODAL v2 -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="modal-detail">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" id="showproducts">
+        </div>
+    </div>
+</div>
+
+
 @includeIf('buy.supplier')
-@includeIf('buy.detail')
+{{-- @includeIf('buy.detail') --}}
 @endsection
 
 @push('scripts')
 <script>
-    let table, table1;
-
-    $(function () {
-        table = $('.table-pembelian').DataTable({
-            responsive: true,
-            processing: true,
-            serverSide: true,
-            autoWidth: false,
-            ajax: {
-                url: '{{ route('buy.data') }}',
-            },
-            columns: [
-                {data: 'DT_RowIndex', searchable: false, sortable: false},
-                {data: 'tanggal'},
-                {data: 'supplier'},
-                {data: 'total_item'},
-                {data: 'total_harga'},
-                {data: 'bayar'},
-                {data: 'aksi', searchable: false, sortable: false},
-            ]
+    function showProducts(id){
+        $.ajax({
+            type:'POST',
+            url:'{{route("buy.showProducts")}}',
+            data:{'_token':'<?php echo csrf_token() ?>',
+                'id':id
+                },
+            success: function(data){
+            $('#showproducts').html(data.msg)
+            }
         });
+    }
+    // let table, table1;
 
-        $('.table-supplier').DataTable();
-        table1 = $('.table-detail').DataTable({
-            processing: true,
-            bSort: false,
-            dom: 'Brt',
-            columns: [
-                {data: 'DT_RowIndex', searchable: false, sortable: false},
-                {data: 'kode_produk'},
-                {data: 'nama_produk'},
-                {data: 'harga_beli'},
-                {data: 'jumlah'},
-                {data: 'subtotal'},
-            ]
-        })
-    });
+    // $(function () {
+    //     table = $('.table-pembelian').DataTable({
+    //         responsive: true,
+    //         processing: true,
+    //         serverSide: true,
+    //         autoWidth: false,
+    //         ajax: {
+    //             url: '{{ route('buy.data') }}',
+    //         },
+    //         columns: [
+    //             {data: 'DT_RowIndex', searchable: false, sortable: false},
+    //             {data: 'tanggal'},
+    //             {data: 'supplier'},
+    //             {data: 'total_item'},
+    //             {data: 'total_harga'},
+    //             {data: 'diskon'},
+    //             {data: 'bayar'},
+    //             {data: 'aksi', searchable: false, sortable: false},
+    //         ]
+    //     });
+
+    //     $('.table-supplier').DataTable();
+    //     table1 = $('.table-detail').DataTable({
+    //         processing: true,
+    //         bSort: false,
+    //         dom: 'Brt',
+    //         columns: [
+    //             {data: 'DT_RowIndex', searchable: false, sortable: false},
+    //             {data: 'kode_produk'},
+    //             {data: 'nama_produk'},
+    //             {data: 'harga_beli'},
+    //             {data: 'jumlah'},
+    //             {data: 'subtotal'},
+    //         ]
+    //     })
+    // });
 
     function addForm() {
         $('#modal-supplier').modal('show');
@@ -87,8 +141,8 @@
     function showDetail(url) {
         $('#modal-detail').modal('show');
 
-        table1.ajax.url(url);
-        table1.ajax.reload();
+        // table1.ajax.url(url);
+        // table1.ajax.reload();
     }
 
     function deleteData(url) {

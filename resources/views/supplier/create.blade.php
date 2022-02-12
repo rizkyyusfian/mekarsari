@@ -18,13 +18,6 @@
       <label >Telepon</label>
       <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" required>
     </div>
-
-
-    <div class="form-group">
-      <label>Foto</label>
-      <input type="file" value="" name="foto" class="form-control" id="foto" placeholder="Gambar" onchange="document.getElementById('output').src = window.URL.createObjectURL(this.files[0])" required>
-    </div>
-    <img id="output" src="" width="200px" height="200px">
   </div>
   <br>
   <div class="form-actions">

@@ -8,6 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"> --}}
 
     <title>Mekar Sari</title>
 
@@ -19,6 +21,7 @@
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('asset_backend/css/sb-admin-2.min.css')}}" rel="stylesheet">
+    
     @yield('javascript')
     @yield('customstyle')
     @stack('css')
@@ -236,7 +239,6 @@
             </div>
         </div>
     </div>
-
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('asset_backend/vendor/jquery/jquery.min.js')}}"></script>
     <script src="{{ asset('asset_backend/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
@@ -254,6 +256,12 @@
         jQuery(document).ready(function() {    
             $('#myTable').DataTable();
         });
+    </script>
+    <script>
+        function preview(selector, temporaryFile, width = 200)  {
+            $(selector).empty();
+            $(selector).append(`<img src="${window.URL.createObjectURL(temporaryFile)}" width="${width}">`);
+        }
     </script>
     @stack('scripts')
 </body>

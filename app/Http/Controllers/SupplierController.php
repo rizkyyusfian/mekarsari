@@ -42,14 +42,6 @@ class SupplierController extends Controller
         $data->nama_supplier = $request->get('nama');
         $data->alamat_supplier = $request->get('alamat');
         $data->telepon_supplier = $request->get('telepon');
-
-        //Foto
-        $file=$request->file('foto');
-        $imgFolder = 'data_mekarsari/image/supplier';
-        $extension = $request->file('foto')->extension();
-        $imgFile=time()."_".$request->get('nama').".".$extension;
-        $file->move($imgFolder,$imgFile);
-        $data->foto_supplier=$imgFile;
         $data->save();
 
         return redirect()->route('suppliers.index')->with('status', 'Data Supplier Berhasil ditambahkan');
@@ -89,14 +81,6 @@ class SupplierController extends Controller
         $supplier->nama_supplier=$request->get('nama');
         $supplier->alamat_supplier=$request->get('alamat');
         $supplier->telepon_supplier=$request->get('telepon');
-
-        //EDIT FOTO
-        $file=$request->file('foto');
-        $imgFolder = 'data_mekarsari/image/supplier';
-        $extension = $request->file('foto')->extension();
-        $imgFile=time()."_".$request->get('nama').".".$extension;
-        $file->move($imgFolder,$imgFile);
-        $supplier->foto_supplier=$imgFile;
 
         $supplier->save();
 
