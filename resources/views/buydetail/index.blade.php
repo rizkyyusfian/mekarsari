@@ -9,12 +9,15 @@
     .tampil-bayar {
         font-size: 5em;
         text-align: center;
-        height: 100px;
+        /* height: 100px; */
+        color: #f0f0f0;
     }
 
     .tampil-terbilang {
         padding: 10px;
         background: #f0f0f0;
+        color:black;
+        text-align: center;
     }
 
     .table-pembelian tbody tr:last-child {
@@ -57,7 +60,7 @@
                 </table>
             </div>
             <div class="box-body">
-                    
+                  <br>
                 <form class="form-produk">
                     @csrf
                     <div class="form-group row">
@@ -118,14 +121,15 @@
                                     <input type="text" id="bayarrp" class="form-control">
                                 </div>
                             </div>
+                            <div class="box-footer">
+                                <button type="submit" class="btn btn-primary btn-sm btn-flat pull-right btn-simpan"><i class="fa fa-floppy-o"></i> Simpan Transaksi</button>
+                            </div>
                         </form>
                     </div>
                 </div>
             </div>
 
-            <div class="box-footer">
-                <button type="submit" class="btn btn-primary btn-sm btn-flat pull-right btn-simpan"><i class="fa fa-floppy-o"></i> Simpan Transaksi</button>
-            </div>
+            
         </div>
     </div>
 </div>
@@ -184,10 +188,11 @@
             $.post(`{{ url('/buydetail') }}/${id}`, {
                     '_token': $('[name=csrf-token]').attr('content'),
                     '_method': 'put',
-                    'jumlah': jumlah
+                    'jumlah': jumlah,
                 })
                 .done(response => {
                     $(this).on('mouseout', function () {
+                        // $('.table-pembelian').DataTable().ajax.reload(() => loadForm($('#diskon').val()))
                         table.ajax.reload(() => loadForm($('#diskon').val()));
                     });
                 })
@@ -197,6 +202,7 @@
                 });
         });
 
+        //DISKON
         $(document).on('input', '#diskon', function () {
             if ($(this).val() == "") {
                 $(this).val(0).select();
@@ -229,6 +235,7 @@
         $.post('{{ route('buydetail.store') }}', $('.form-produk').serialize())
             .done(response => {
                 $('#kode_produk').focus();
+                // $('.table-pembelian').DataTable().ajax.reload(() => loadForm($('#diskon').val()))
                 table.ajax.reload(() => loadForm($('#diskon').val()));
             })
             .fail(errors => {
@@ -244,6 +251,7 @@
                     '_method': 'delete'
                 })
                 .done((response) => {
+                    // $('.table-pembelian').DataTable().ajax.reload(() => loadForm($('#diskon').val()))
                     table.ajax.reload(() => loadForm($('#diskon').val()));
                 })
                 .fail((errors) => {

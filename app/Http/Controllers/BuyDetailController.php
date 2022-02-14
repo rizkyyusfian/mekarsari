@@ -29,11 +29,9 @@ class BuyDetailController extends Controller
         return view('buydetail.index', compact('buy_id', 'product', 'supplier', 'diskon'));
     }
 
-    public function data($buy_id)
+    public function data($id)
     {
-        $detail = BuyDetail::with('product')
-            ->where('buy_id', $buy_id)
-            ->get();
+        $detail = BuyDetail::with('product')->where('buy_id', $id)->get();
         $data = array();
         $total = 0;
         $total_item = 0;
@@ -45,9 +43,7 @@ class BuyDetailController extends Controller
             $row['harga_beli']  = 'Rp. '. format_uang($item->harga_beli);
             $row['jumlah']      = '<input type="number" class="form-control input-sm quantity" data-id="'. $item->id .'" value="'. $item->jumlah .'">';
             $row['subtotal']    = 'Rp. '. format_uang($item->subtotal);
-            $row['aksi']        = '<div class="btn-group">
-                                    <button onclick="deleteData(`'. route('buydetail.destroy', $item->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button>
-                                </div>';
+            $row['aksi']        = '<div class="btn-group"><button onclick="deleteData(`'. route('buydetail.destroy', $item->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button></div>';
             $data[] = $row;
 
             $total += $item->harga_beli * $item->jumlah;
@@ -134,12 +130,12 @@ class BuyDetailController extends Controller
      * @param  \App\BuyDetail  $buyDetail
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, BuyDetail $buyDetail)
+    public function update(Request $request, $buyDetail)
     {
         $detail = BuyDetail::find($buyDetail);
         $detail->jumlah = $request->jumlah;
         $detail->subtotal = $detail->harga_beli * $request->jumlah;
-        $detail->update();
+        $detail->save();
     }
 
     /**
@@ -148,7 +144,7 @@ class BuyDetailController extends Controller
      * @param  \App\BuyDetail  $buyDetail
      * @return \Illuminate\Http\Response
      */
-    public function destroy(BuyDetail $buyDetail)
+    public function destroy($buyDetail)
     {
         $detail = BuyDetail::find($buyDetail);
         $detail->delete();

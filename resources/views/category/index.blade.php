@@ -68,7 +68,7 @@
             <table class="table table-bordered" id="myTable" width="100%" cellspacing="0">
                 <thead>
                     <tr style="text-align: center;">
-                        <th>Id</th>
+                        <th width="5%">Id</th>
                         <th>Nama</th>
                         <th>Foto</th>
                         <th>Edit</th>

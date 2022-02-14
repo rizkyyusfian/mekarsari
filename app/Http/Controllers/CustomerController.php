@@ -38,7 +38,12 @@ class CustomerController extends Controller
     {
         $data = new Customer();
 
+        //KODE MEMBER
+        $customer = Customer::latest()->first() ?? new Customer();
+        $kode_customer = (int) $customer->kode_customer +1;
+
         //NAMA + ALAMAT
+        $data->kode_customer = tambah_nol_didepan($kode_customer, 5);
         $data->nama_customer = $request->get('nama');
         $data->alamat_customer = $request->get('alamat');
         $data->telepon_customer = $request->get('telepon');

@@ -89,7 +89,7 @@
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{ route('buy.index') }}">Buy</a>
-                        <a class="collapse-item" href="{{ route('buydetail.index') }}">Buy Detail</a>
+                        <a class="collapse-item" href="{{ route('sell.index') }}">Sell</a>
                         <a class="collapse-item" href="utilities-border.html">Laporan Penjualan</a>
                     </div>
                 </div>
@@ -257,12 +257,12 @@
             $('#myTable').DataTable();
         });
     </script>
-    <script>
+    {{-- <script>
         function preview(selector, temporaryFile, width = 200)  {
             $(selector).empty();
             $(selector).append(`<img src="${window.URL.createObjectURL(temporaryFile)}" width="${width}">`);
         }
-    </script>
+    </script> --}}
     @stack('scripts')
 </body>
 </html>

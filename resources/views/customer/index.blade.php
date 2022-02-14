@@ -71,7 +71,8 @@
             <table class="table table-bordered" id="myTable" width="100%" cellspacing="0">
                 <thead>
                     <tr style="text-align: center;">
-                        <th>Id</th>
+                        <th width="5%">Id</th>
+                        <th>Kode</th>
                         <th>Nama</th>
                         <th>Alamat</th>
                         <th>Telepon</th>
@@ -83,6 +84,7 @@
                     @foreach($data as $d)
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
                         <td>{{$d->id}}</td>
+                        <td>{{$d->kode_customer}}</td>
                         <td>{{$d->nama_customer}}</td>
                         <td>{{$d->alamat_customer}}</td>
                         <td>{{$d->telepon_customer}}</td>

@@ -102,7 +102,7 @@ class BuyController extends Controller
         $detail = BuyDetail::where('id', $buy->id)->get();
         foreach ($detail as $item) {
             $product = Product::find($item->product_id);
-            $product->stok += $item->jumlah;
+            $product->stok_produk += $item->jumlah;
             $product->update();
         }
         return redirect()->route('buy.index');
@@ -116,7 +116,7 @@ class BuyController extends Controller
      */
     public function show(Buy $buy)
     {
-        $detail = BuyDetail::with('product')->where('id', $buy)->get();
+        // $detail = BuyDetail::with('product')->where('id', $buy)->get();
         // return view('buy.index', compact('detail'));
         // return datatables()
         //     ->of($detail)
@@ -169,35 +169,29 @@ class BuyController extends Controller
      * @param  \App\Buy  $buy
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Buy $buy)
+    public function destroy($buy)
     {
         $buys = Buy::find($buy);
         $detail = BuyDetail::where('id', $buys->id)->get();
         foreach ($detail as $item) {
             $product = Product::find($item->product_id);
             if ($product) {
-                $product->stok -= $item->jumlah;
+                $product->stok_produk -= $item->jumlah;
                 $product->update();
             }
             $item->delete();
         }
-
         $buys->delete();
-        return redirect()->route('buy.index')->with('status', 'Data Deleted');
-        // return response(null, 204);
+        // return redirect()->route('buy.index')->with('status', 'Data Deleted');
+        return response(null, 204);
     }
 
     //Modal
     public function showProducts()
     {
-        $detail = BuyDetail::with('product')->where('id', $_POST['id'])->get();
-        
-        $prod=Product::find($_POST['id']);
-        // $nama=$prod->nama_kategori;
-        $data=$prod->product;
-        
+        $detail = BuyDetail::with('product')->where('buy_id', $_POST['id'])->get();
         return response()->json(array(
             'status'=>'oke',
-            'msg'=>view('buy.detail',compact('detail','data'))->render()),200);
+            'msg'=>view('buy.detail',compact('detail'))->render()),200);
     }
 }

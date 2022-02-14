@@ -15,6 +15,7 @@ class CreateCustomersTable extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_customer')->unique();
             $table->string('nama_customer');
             $table->string('alamat_customer');
             $table->string('telepon_customer');

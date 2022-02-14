@@ -18,7 +18,7 @@ class CreateSellsDetailTable extends Migration
             
             // $table->integer('sell_id');
             $table->unsignedBigInteger('sell_id');
-            $table->foreign('sell_id')->references('id')->on('sells');
+            $table->foreign('sell_id')->references('id')->on('sells')->onUpdate('cascade')->onDelete('cascade');
 
             // $table->integer('id_produk');
             $table->unsignedBigInteger('product_id');

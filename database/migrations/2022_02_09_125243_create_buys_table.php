@@ -21,8 +21,8 @@ class CreateBuysTable extends Migration
             $table->foreign('supplier_id')->references('id')->on('suppliers');
 
             $table->integer('total_item');
-            $table->double('total_harga',8,2);
-            $table->double('bayar',8,2)->default(0);
+            $table->integer('total_harga');
+            $table->integer('bayar')->default(0);
             $table->timestamps();
         });
     }

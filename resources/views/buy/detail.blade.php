@@ -16,7 +16,7 @@
             <th>Subtotal</th>
         </thead>
         <tbody>
-            @foreach($detail as $d)
+            @foreach($detail as $d )
             <tr style="text-align: center;" id="tr_{{ $d->id }}">
                 <td>{{$d->id}}</td>
                 <td>{{$d->product->kode_produk}}</td>
