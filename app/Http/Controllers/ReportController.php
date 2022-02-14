@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Buy;
 use App\Sell;
 use Illuminate\Http\Request;
+use PDF;
 
 class ReportController extends Controller
 {
@@ -76,14 +77,14 @@ class ReportController extends Controller
             ->make(true);
     }
 
-    // public function exportPDF($awal, $akhir)
-    // {
-    //     $data = $this->getData($awal, $akhir);
-    //     $pdf  = PDF::loadView('laporan.pdf', compact('awal', 'akhir', 'data'));
-    //     $pdf->setPaper('a4', 'potrait');
+    public function exportPDF($awal, $akhir)
+    {
+        $data = $this->getData($awal, $akhir);
+        $pdf  = PDF::loadView('report.pdf', compact('awal', 'akhir', 'data'))->setOptions(['defaultFont' => 'sans-serif']);
+        $pdf->setPaper('a4', 'potrait');
         
-    //     return $pdf->stream('Laporan-pendapatan-'. date('Y-m-d-his') .'.pdf');
-    // }
+        return $pdf->stream('Laporan-pendapatan-'. date('Y-m-d-his') .'.pdf');
+    }
 
     /**
      * Show the form for creating a new resource.
