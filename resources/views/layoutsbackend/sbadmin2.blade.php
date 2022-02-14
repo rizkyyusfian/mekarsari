@@ -91,7 +91,7 @@
                         <a class="collapse-item" href="{{ route('buy.index') }}">Buy</a>
                         <a class="collapse-item" href="{{ route('sell.index') }}">Sell</a>
                         <a class="collapse-item" href="{{ route('transaksi.baru') }}">Kasir</a>
-                        <a class="collapse-item" href="utilities-border.html">Laporan Penjualan</a>
+                        <a class="collapse-item" href="{{ route('report.index') }}">Laporan</a>
                     </div>
                 </div>
             </li>

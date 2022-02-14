@@ -84,6 +84,11 @@ Route::resource('/transaksi', 'SellDetailController')->except('create', 'show', 
 Route::get('/transaksi/{id}/data', 'SellDetailController@data')->name('transaksi.data');
 Route::get('/transaksi/loadform/{diskon}/{total}/{diterima}', 'SellDetailController@loadForm')->name('transaksi.load_form');
 
+// ROUTE LAPORAN
+Route::get('/report', 'ReportController@index')->name('report.index');
+Route::get('/report/data/{awal}/{akhir}', 'ReportController@data')->name('report.data');
+Route::get('/report/pdf/{awal}/{akhir}', 'ReportController@exportPDF')->name('report.export_pdf');
+
 
 
 Route::get('/home', 'HomeController@index')->name('home');
