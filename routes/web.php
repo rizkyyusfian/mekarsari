@@ -13,21 +13,23 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 //AUTH
 Auth::routes();
 Route::get('/home', 'HomeController@index')->name('home');
 
-
-//ROUTE LAYOUT BACKEND TEMPLATE
+//ROUTE LAYOUT TEMPLATE
 Route::get('/layoutsadmin', function() {
     return view('layouts.sbadmin2');
 });
 
 Route::middleware(['auth'])->group(function(){
+    //ROUTE DASHBOARD
+    Route::get('/', 'DashboardController@index')->name('dashboard');
+
     //ROUTE PRODUCT
     Route::resource('products', 'ProductController');
     Route::post('/product/EditForm','ProductController@EditForm')->name('product.EditForm');
