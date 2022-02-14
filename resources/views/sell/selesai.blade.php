@@ -1,13 +1,14 @@
-@extends('layouts.master')
+@extends('layoutsbackend.sbadmin2')
 
-@section('title')
+
+{{-- @section('title')
     Transaksi Penjualan
 @endsection
 
 @section('breadcrumb')
     @parent
     <li class="active">Transaksi Penjualan</li>
-@endsection
+@endsection --}}
 
 @section('content')
 <div class="row">
@@ -20,11 +21,11 @@
                 </div>
             </div>
             <div class="box-footer">
-                @if ($setting->tipe_nota == 1)
+                {{-- @if ($setting->tipe_nota == 1) --}}
                 <button class="btn btn-warning btn-flat" onclick="notaKecil('{{ route('transaksi.nota_kecil') }}', 'Nota Kecil')">Cetak Ulang Nota</button>
-                @else
+                {{-- @else --}}
                 <button class="btn btn-warning btn-flat" onclick="notaBesar('{{ route('transaksi.nota_besar') }}', 'Nota PDF')">Cetak Ulang Nota</button>
-                @endif
+                {{-- @endif --}}
                 <a href="{{ route('transaksi.baru') }}" class="btn btn-primary btn-flat">Transaksi Baru</a>
             </div>
         </div>

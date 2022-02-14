@@ -53,35 +53,36 @@ Route::post('/category/EditForm','CategoryController@EditForm')->name('category.
 Route::resource('customers', 'CustomerController');
 Route::post('/customer/EditForm','CustomerController@EditForm')->name('customer.EditForm');
 
-//ROUTE BUY
+//ROUTE BUY AND BUY DETAIL
 Route::resource('buy', 'BuyController')->except('create');
 Route::get('/buy/data', 'BuyController@data')->name('buy.data');
 Route::get('/buy/{id}/create', 'BuyController@create')->name('buy.create');
-// Route::get('/buy/{buy}/', 'BuyController@destroy')->name('buy.destroy');
 Route::post('/buy/showProducts','BuyController@showProducts')->name('buy.showProducts');
 
-//ROUTE BUY DETAIL
 Route::resource('/buydetail', 'BuyDetailController')->except('create', 'show', 'edit');
 Route::get('/buydetail/{id}/data', 'BuyDetailController@data')->name('buydetail.data');
 Route::get('/buydetail/loadform/{diskon}/{total}', 'BuyDetailController@loadForm')->name('buydetail.load_form');
 
-// ROUTE SELL
+
+
+// ROUTE SELL AND SELL DETAIL
 Route::resource('/sell', 'SellController');
 Route::get('/sell/data', 'SellController@data')->name('sell.data');
 Route::post('/sell/showProducts','SellController@showProducts')->name('sell.showProducts');
 // Route::get('/penjualan', [PenjualanController::class, 'index'])->name('penjualan.index');
 // Route::get('/penjualan/{id}', [PenjualanController::class, 'show'])->name('penjualan.show');
 // Route::delete('/penjualan/{id}', [PenjualanController::class, 'destroy'])->name('penjualan.destroy');
-// ROUTE SELL DETAIL
+
 Route::get('/transaksi/baru', 'SellController@create')->name('transaksi.baru');
 Route::post('/transaksi/simpan', 'SellController@store')->name('transaksi.simpan');
 Route::get('/transaksi/selesai', 'SellController@selesai')->name('transaksi.selesai');
 Route::get('/transaksi/nota-kecil','SellController@notaKecil')->name('transaksi.nota_kecil');
 Route::get('/transaksi/nota-besar', 'SellController@notaBesar')->name('transaksi.nota_besar');
 
-// Route::get('/transaksi/{id}/data', 'PenjualanDetailController@data')->name('transaksi.data');
-// Route::get('/transaksi/loadform/{diskon}/{total}/{diterima}', 'PenjualanDetailController@loadForm')->name('transaksi.load_form');
-// Route::resource('/transaksi', 'PenjualanDetailController')->except('create', 'show', 'edit');
+// ROUTE SELL DETAIL
+Route::resource('/transaksi', 'SellDetailController')->except('create', 'show', 'edit');
+Route::get('/transaksi/{id}/data', 'SellDetailController@data')->name('transaksi.data');
+Route::get('/transaksi/loadform/{diskon}/{total}/{diterima}', 'SellDetailController@loadForm')->name('transaksi.load_form');
 
 
 

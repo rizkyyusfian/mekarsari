@@ -17,29 +17,35 @@ class SellDetailController extends Controller
      */
     public function index()
     {
-        $produk = Produk::orderBy('nama_produk')->get();
-        $member = Customer::orderBy('nama_customer')->get();
+        $produk = Product::orderBy('nama_produk')->get();
+        $customer = Customer::orderBy('nama_customer')->get();
         $diskon = 0; //Setting::first()->diskon ?? 0;
 
-        // Cek apakah ada transaksi yang sedang berjalan
-        if ($id_penjualan = session('sell_id')) {
-            $penjualan = Sell::find($id_penjualan);
-            $memberSelected = $penjualan->customer ?? new Customer();
+        $sell_id = session('sellid');
+        $penjualan = Sell::find($sell_id);
+        $customerSelected = $penjualan->customer ?? new Customer();
+        return view('selldetail.index', compact('produk', 'customer', 'diskon', 'sell_id', 'penjualan', 'customerSelected'));
 
-            return view('selldetail.index', compact('produk', 'member', 'diskon', 'id_penjualan', 'penjualan', 'memberSelected'));
-        } else {
-            // if (auth()->user()->level == 1) {
-            //     return redirect()->route('transaksi.baru');
-            // } else {
-            //     return redirect()->route('home');
-            // }
-            return redirect()->route('home');
-        }
+        // Cek apakah ada transaksi yang sedang berjalan
+        // if ($id_penjualan = session('sell_id')) {
+        //     $penjualan = Sell::find($id_penjualan);
+        //     $memberSelected = $penjualan->customer ?? new Customer();
+
+        //     return view('selldetail.index', compact('produk', 'member', 'diskon', 'id_penjualan', 'penjualan', 'memberSelected'));
+        // } else {
+        //     if (auth()->user()->level == 1) {
+        //         return redirect()->route('transaksi.baru');
+        //     } else {
+        //         return redirect()->route('home');
+        //         return redirect()->route('transaksi.baru');
+        //     }
+        //     return redirect()->route('home');
+        // }
     }
 
     public function data($id)
     {
-        $detail = SellDetail::with('produk')->where('sell_id', $id)->get();
+        $detail = SellDetail::with('product')->where('sell_id', $id)->get();
 
         $data = array();
         $total = 0;
@@ -53,9 +59,7 @@ class SellDetailController extends Controller
             $row['jumlah']      = '<input type="number" class="form-control input-sm quantity" data-id="'. $item->id .'" value="'. $item->jumlah .'">';
             $row['diskon']      = $item->diskon . '%';
             $row['subtotal']    = 'Rp. '. format_uang($item->subtotal);
-            $row['aksi']        = '<div class="btn-group">
-                                    <button onclick="deleteData(`'. route('transaksi.destroy', $item->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button>
-                                </div>';
+            $row['aksi']        = '<div class="btn-group"><button onclick="deleteData(`'. route('transaksi.destroy', $item->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button></div>';
             $data[] = $row;
 
             $total += $item->harga_jual * $item->jumlah - (($item->diskon * $item->jumlah) / 100 * $item->harga_jual);;
@@ -98,18 +102,18 @@ class SellDetailController extends Controller
      */
     public function store(Request $request)
     {
-        $produk = Product::where('id', $request->id)->first();
+        $produk = Product::where('id', $request->id_produk)->first();
         if (! $produk) {
             return response()->json('Data gagal disimpan', 400);
         }
 
         $detail = new SellDetail();
         $detail->sell_id = $request->sell_id;
-        $detail->produk_id = $produk->id;
+        $detail->product_id = $produk->id;
         $detail->harga_jual = $produk->harga_produk_jual;
         $detail->jumlah = 1;
-        $detail->diskon = $produk->diskon;
-        $detail->subtotal = $produk->harga_produk_jual - ($produk->diskon / 100 * $produk->harga_produk_jual);;
+        $detail->diskon = $produk->diskon_produk;
+        $detail->subtotal = $produk->harga_produk_jual - ($produk->diskon_produk / 100 * $produk->harga_produk_jual);;
         $detail->save();
 
         return response()->json('Data berhasil disimpan', 200);
@@ -144,7 +148,7 @@ class SellDetailController extends Controller
      * @param  \App\SellDetail  $sellDetail
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, SellDetail $sellDetail)
+    public function update(Request $request, $sellDetail)
     {
         $detail = SellDetail::find($sellDetail);
         $detail->jumlah = $request->jumlah;
@@ -158,7 +162,7 @@ class SellDetailController extends Controller
      * @param  \App\SellDetail  $sellDetail
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SellDetail $sellDetail)
+    public function destroy($sellDetail)
     {
         $detail = SellDetail::find($sellDetail);
         $detail->delete();

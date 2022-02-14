@@ -31,7 +31,7 @@
                         <tr style="text-align: center;" id="tr_{{ $s->id }}">
                             <td>{{$s->id}}</td>
                             <td>{{tanggal_indonesia($s->created_at, false)}}</td>
-                            <td>{{$s->customer->kode_customer}}</td>
+                            <td>{{$s->customer->kode_customer ?? '-'}}</td>
                             <td>{{format_uang($s->total_item)}}</td>
                             <td>Rp. {{format_uang($s->total_harga)}}</td>
                             <td>{{$s->diskon}}%</td>
@@ -40,7 +40,7 @@
                             <td>
                                 <div class="btn-group">
                                     <button data-target='#myModal' data-toggle='modal' onclick='showProducts({{ $s->id }})' class="btn btn-xs btn-info btn-flat"><i class="fa fa-eye"></i></button>
-                                    <button onclick="deleteData(`'. route('sell.destroy', $s->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button>
+                                    <button onclick="deleteData( '{{ route('sell.destroy', $s->id) }}')" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button>
                                 </div>
                             </td>
                         </tr>
@@ -130,7 +130,8 @@
                     '_method': 'delete'
                 })
                 .done((response) => {
-                    table.ajax.reload();
+                    window.location.reload();
+                    // table.ajax.reload();
                 })
                 .fail((errors) => {
                     alert('Tidak dapat menghapus data');

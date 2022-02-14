@@ -75,7 +75,7 @@ class BuyController extends Controller
         $buy->bayar       = 0;
         $buy->save();
         
-        session(['id' => $buy->id]);
+        session(['buyid' => $buy->id]);
         session(['supplier_id' => $buy->supplier_id]);
 
         // $value = session('id');

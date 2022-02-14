@@ -68,17 +68,17 @@ class SellController extends Controller
      */
     public function create()
     {
-        $penjualan = new Sell();
-        $penjualan->customer_id = null;
-        $penjualan->total_item = 0;
-        $penjualan->total_harga = 0;
-        $penjualan->diskon = 0;
-        $penjualan->bayar = 0;
-        $penjualan->diterima = 0;
-        $penjualan->id_user = auth()->id();
-        $penjualan->save();
+        $sell = new Sell();
+        $sell->customer_id = null;
+        $sell->total_item = 0;
+        $sell->total_harga = 0;
+        $sell->diskon = 0;
+        $sell->bayar = 0;
+        $sell->diterima = 0;
+        $sell->id_user = auth()->id();
+        $sell->save();
 
-        session(['id_penjualan' => $penjualan->id_penjualan]);
+        session(['sellid' => $sell->id]);
         return redirect()->route('transaksi.index');
     }
 
@@ -90,7 +90,7 @@ class SellController extends Controller
      */
     public function store(Request $request)
     {
-        $penjualan = Sell::findOrFail($request->id);
+        $penjualan = Sell::findOrFail($request->sell_id);
         $penjualan->customer_id = $request->customer_id;
         $penjualan->total_item = $request->total_item;
         $penjualan->total_harga = $request->total;
@@ -173,15 +173,15 @@ class SellController extends Controller
      * @param  \App\Sell  $sell
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Sell $sell)
+    public function destroy($sell)
     {
         $penjualan = Sell::find($sell);
-        $detail    = SellDetail::where('sell_id', $penjualan->id)->get();
+        $detail    = SellDetail::where('id', $penjualan->id)->get();
         foreach ($detail as $item) {
-            $produk = Product::find($item->product_id);
-            if ($produk) {
-                $produk->stok_produk += $item->jumlah;
-                $produk->update();
+            $product = Product::find($item->product_id);
+            if ($product) {
+                $product->stok_produk += $item->jumlah;
+                $product->update();
             }
 
             $item->delete();
@@ -203,40 +203,41 @@ class SellController extends Controller
             'msg'=>view('sell.detail',compact('detail'))->render()),200);
     }
 
-    // public function selesai()
-    // {
-    //     $setting = Setting::first();
+    public function selesai()
+    {
+        // $setting = Setting::first();
 
-    //     return view('penjualan.selesai', compact('setting'));
-    // }
+        // return view('penjualan.selesai', compact('setting'));
+        return view('sell.selesai');
+    }
 
-    // public function notaKecil()
-    // {
-    //     $setting = Setting::first();
-    //     $penjualan = Penjualan::find(session('id_penjualan'));
-    //     if (! $penjualan) {
-    //         abort(404);
-    //     }
-    //     $detail = PenjualanDetail::with('produk')
-    //         ->where('id_penjualan', session('id_penjualan'))
-    //         ->get();
+    public function notaKecil()
+    {
+        $setting = Setting::first();
+        $penjualan = Penjualan::find(session('sellid'));
+        if (! $penjualan) {
+            abort(404);
+        }
+        $detail = PenjualanDetail::with('produk')
+            ->where('id_penjualan', session('sellid'))
+            ->get();
         
-    //     return view('penjualan.nota_kecil', compact('setting', 'penjualan', 'detail'));
-    // }
+        return view('penjualan.nota_kecil', compact('setting', 'penjualan', 'detail'));
+    }
 
-    // public function notaBesar()
-    // {
-    //     $setting = Setting::first();
-    //     $penjualan = Penjualan::find(session('id_penjualan'));
-    //     if (! $penjualan) {
-    //         abort(404);
-    //     }
-    //     $detail = PenjualanDetail::with('produk')
-    //         ->where('id_penjualan', session('id_penjualan'))
-    //         ->get();
+    public function notaBesar()
+    {
+        $setting = Setting::first();
+        $penjualan = Penjualan::find(session('sellid'));
+        if (! $penjualan) {
+            abort(404);
+        }
+        $detail = PenjualanDetail::with('produk')
+            ->where('id_penjualan', session('sellid'))
+            ->get();
 
-    //     $pdf = PDF::loadView('penjualan.nota_besar', compact('setting', 'penjualan', 'detail'));
-    //     $pdf->setPaper(0,0,609,440, 'potrait');
-    //     return $pdf->stream('Transaksi-'. date('Y-m-d-his') .'.pdf');
-    // }
+        $pdf = PDF::loadView('penjualan.nota_besar', compact('setting', 'penjualan', 'detail'));
+        $pdf->setPaper(0,0,609,440, 'potrait');
+        return $pdf->stream('Transaksi-'. date('Y-m-d-his') .'.pdf');
+    }
 }

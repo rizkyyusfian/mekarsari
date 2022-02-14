@@ -17,7 +17,7 @@ class BuyDetailController extends Controller
      */
     public function index()
     {
-        $buy_id = session('id');
+        $buy_id = session('buyid');
         $product = Product::orderBy('nama_produk')->get();
         $supplier = Supplier::find(session('supplier_id'));
         $diskon = Buy::find($buy_id)->diskon ?? 0;

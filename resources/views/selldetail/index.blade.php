@@ -9,12 +9,15 @@
     .tampil-bayar {
         font-size: 5em;
         text-align: center;
-        height: 100px;
+        /* height: 100px; */
+        color: #f0f0f0;
     }
 
     .tampil-terbilang {
         padding: 10px;
         background: #f0f0f0;
+        color:black;
+        text-align: center;
     }
 
     .table-penjualan tbody tr:last-child {
@@ -48,7 +51,7 @@
                         <label for="kode_produk" class="col-lg-2">Kode Produk</label>
                         <div class="col-lg-5">
                             <div class="input-group">
-                                <input type="hidden" name="id_penjualan" id="id_penjualan" value="{{ $id_penjualan }}">
+                                <input type="hidden" name="sell_id" id="sell_id" value="{{ $sell_id }}">
                                 <input type="hidden" name="id_produk" id="id_produk">
                                 <input type="text" class="form-control" name="kode_produk" id="kode_produk">
                                 <span class="input-group-btn">
@@ -80,11 +83,11 @@
                     <div class="col-lg-4">
                         <form action="{{ route('transaksi.simpan') }}" class="form-penjualan" method="post">
                             @csrf
-                            <input type="hidden" name="id_penjualan" value="{{ $id_penjualan }}">
+                            <input type="hidden" name="sell_id" value="{{ $sell_id }}">
                             <input type="hidden" name="total" id="total">
                             <input type="hidden" name="total_item" id="total_item">
                             <input type="hidden" name="bayar" id="bayar">
-                            <input type="hidden" name="id_member" id="id_member" value="{{ $memberSelected->id_member }}">
+                            <input type="hidden" name="customer_id" id="customer_id" value="{{ $customerSelected->id }}">
 
                             <div class="form-group row">
                                 <label for="totalrp" class="col-lg-2 control-label">Total</label>
@@ -93,10 +96,10 @@
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="kode_member" class="col-lg-2 control-label">Member</label>
+                                <label for="kode_member" class="col-lg-2 control-label">Customer</label>
                                 <div class="col-lg-8">
                                     <div class="input-group">
-                                        <input type="text" class="form-control" id="kode_member" value="{{ $memberSelected->kode_member }}">
+                                        <input type="text" class="form-control" id="kode_member" value="{{ $customerSelected->kode_customer }}">
                                         <span class="input-group-btn">
                                             <button onclick="tampilMember()" class="btn btn-info btn-flat" type="button"><i class="fa fa-arrow-right"></i></button>
                                         </span>
@@ -106,9 +109,7 @@
                             <div class="form-group row">
                                 <label for="diskon" class="col-lg-2 control-label">Diskon</label>
                                 <div class="col-lg-8">
-                                    <input type="number" name="diskon" id="diskon" class="form-control" 
-                                        value="{{ ! empty($memberSelected->id_member) ? $diskon : 0 }}" 
-                                        readonly>
+                                    <input type="number" name="diskon" id="diskon" class="form-control" value="{{ ! empty($customerSelected->id) ? $diskon : 0 }}" readonly>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -129,13 +130,12 @@
                                     <input type="text" id="kembali" name="kembali" class="form-control" value="0" readonly>
                                 </div>
                             </div>
+                            <div class="box-footer">
+                                <button type="submit" class="btn btn-primary btn-sm btn-flat pull-right btn-simpan"><i class="fa fa-floppy-o"></i> Simpan Transaksi</button>
+                            </div>
                         </form>
                     </div>
                 </div>
-            </div>
-
-            <div class="box-footer">
-                <button type="submit" class="btn btn-primary btn-sm btn-flat pull-right btn-simpan"><i class="fa fa-floppy-o"></i> Simpan Transaksi</button>
             </div>
         </div>
     </div>
@@ -158,7 +158,7 @@
             serverSide: true,
             autoWidth: false,
             ajax: {
-                url: '{{ route('transaksi.data', $id_penjualan) }}',
+                url: '{{ route('transaksi.data', $sell_id) }}',
             },
             columns: [
                 {data: 'DT_RowIndex', searchable: false, sortable: false},
