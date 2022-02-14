@@ -17,6 +17,7 @@ class ProductController extends Controller
      */
     public function index()
     {
+        $this->authorize('access-permission');
         $data=Product::all();
         $cat=Category::all();
         // $sup=Supplier::all();

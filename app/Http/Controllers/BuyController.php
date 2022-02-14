@@ -18,6 +18,7 @@ class BuyController extends Controller
      */
     public function index()
     {
+        $this->authorize('access-permission');
         $supplier = Supplier::orderBy('nama_supplier')->get();
         $buy = Buy::orderBy('id', 'desc')->get();
         return view('buy.index', compact('supplier', 'buy'));

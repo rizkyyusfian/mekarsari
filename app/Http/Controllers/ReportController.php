@@ -16,6 +16,7 @@ class ReportController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('access-permission');
         $tanggalAwal = date('Y-m-d', mktime(0, 0, 0, date('m'), 1, date('Y')));
         $tanggalAkhir = date('Y-m-d');
 

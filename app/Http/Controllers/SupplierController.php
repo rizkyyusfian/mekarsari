@@ -15,6 +15,7 @@ class SupplierController extends Controller
      */
     public function index()
     {
+        $this->authorize('access-permission');
         return view('supplier.index',["data"=>Supplier::all()]);
     }
 

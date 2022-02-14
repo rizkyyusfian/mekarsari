@@ -15,6 +15,7 @@ class CustomerController extends Controller
      */
     public function index()
     {
+        $this->authorize('access-permission');
         return view('customer.index',["data"=>Customer::all()]);
     }
 

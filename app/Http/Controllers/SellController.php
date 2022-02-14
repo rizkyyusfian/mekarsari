@@ -75,7 +75,7 @@ class SellController extends Controller
         $sell->diskon = 0;
         $sell->bayar = 0;
         $sell->diterima = 0;
-        $sell->id_user = 1;//auth()->id();
+        $sell->id_user = auth()->id();
         $sell->save();
 
         session(['sellid' => $sell->id]);
