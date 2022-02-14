@@ -91,9 +91,9 @@
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         @can('access-permission')
-                        <a class="collapse-item" href="{{ route('buy.index') }}">Buy</a>
+                        <a class="collapse-item" href="{{ route('buy.index') }}">Data Pembelian</a>
                         @endcan
-                        <a class="collapse-item" href="{{ route('sell.index') }}">Sell</a>
+                        <a class="collapse-item" href="{{ route('sell.index') }}">Data Penjualan</a>
                         <a class="collapse-item" href="{{ route('transaksi.baru') }}">Kasir</a>
                         @can('access-permission')
                         <a class="collapse-item" href="{{ route('report.index') }}">Laporan</a>
