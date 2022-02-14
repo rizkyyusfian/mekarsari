@@ -1,4 +1,4 @@
-@extends('layoutsbackend.sbadmin2')
+@extends('layouts.sbadmin2')
 
 @section('content')
 <h1 class="h3 mb-2 text-gray-800">CUSTOMER</h1>

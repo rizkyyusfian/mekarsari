@@ -1,4 +1,4 @@
-@extends('layoutsbackend.sbadmin2')
+@extends('layouts.sbadmin2')
 
 {{-- @section('title')
     Laporan Pendapatan {{ tanggal_indonesia($tanggalAwal, false) }} s/d {{ tanggal_indonesia($tanggalAkhir, false) }}

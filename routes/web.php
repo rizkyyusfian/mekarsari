@@ -23,13 +23,8 @@ Route::get('/home', 'HomeController@index')->name('home');
 
 
 //ROUTE LAYOUT BACKEND TEMPLATE
-Route::get('/layoutsbackend', function() {
-    return view('layoutsbackend.sbadmin2');
-});
-
-//ROUTE FRONTEND BACKEND TEMPLATE
-Route::get('/layoutsfrontend', function() {
-    return view('layoutsfrontend.tmart');
+Route::get('/layoutsadmin', function() {
+    return view('layouts.sbadmin2');
 });
 
 Route::middleware(['auth'])->group(function(){

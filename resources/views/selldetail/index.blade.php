@@ -1,4 +1,4 @@
-@extends('layoutsbackend.sbadmin2')
+@extends('layouts.sbadmin2')
 
 {{-- @section('title')
     Transaksi Penjualan
