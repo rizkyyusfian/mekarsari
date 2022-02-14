@@ -62,6 +62,7 @@
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
+            @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
@@ -77,6 +78,7 @@
                     </div>
                 </div>
             </li>
+            @endcan
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
@@ -88,10 +90,14 @@
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
+                        @can('access-permission')
                         <a class="collapse-item" href="{{ route('buy.index') }}">Buy</a>
+                        @endcan
                         <a class="collapse-item" href="{{ route('sell.index') }}">Sell</a>
                         <a class="collapse-item" href="{{ route('transaksi.baru') }}">Kasir</a>
+                        @can('access-permission')
                         <a class="collapse-item" href="{{ route('report.index') }}">Laporan</a>
+                        @endcan
                     </div>
                 </div>
             </li>
