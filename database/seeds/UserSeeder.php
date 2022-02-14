@@ -1,5 +1,6 @@
 <?php
 
+use App\User;
 use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
@@ -11,6 +12,26 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        //
+        $users = array(
+            [
+                'name' => 'Administrator',
+                'email' => 'admin@gmail.com',
+                'password' => bcrypt('123'),
+                'role' => 'admin',
+            ],
+            [
+                'name' => 'Kasir',
+                'email' => 'kasir1@gmail.com',
+                'password' => bcrypt('123'),
+                'role' => 'kasir',
+            ]
+        );
+
+        array_map(function (array $user) {
+            User::query()->updateOrCreate(
+                ['email' => $user['email']],
+                $user
+            );
+        }, $users);
     }
 }
