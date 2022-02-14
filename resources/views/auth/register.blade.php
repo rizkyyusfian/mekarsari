@@ -23,14 +23,12 @@
                             </div>
     
                             <div class="form-group">
-                                <label for="name" class="col-md-2 col-form-label text-md-right">Role</label>
+                                <label>Role</label>
                                 <div class="col-md-6">
-                                    <input type="radio" id="owner" name="roles" value="owner">
-                                    <label for="owner">Owner (Nanti Dihapus)</label><br>
                                     <input type="radio" id="admin" name="roles" value="admin">
                                     <label for="admin">Admin</label><br>
-                                    <input type="radio" id="pegawai" name="roles" value="pegawai">
-                                    <label for="pegawai">Pegawai</label><br>
+                                    <input type="radio" id="kasir" name="roles" value="kasir">
+                                    <label for="kasir">Kasir</label><br>
                                 </div>
                             </div>
     

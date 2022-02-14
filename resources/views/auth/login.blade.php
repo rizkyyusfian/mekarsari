@@ -55,9 +55,9 @@
                                     </a>
                                 </div>
                                 @endif
-                                <div class="text-center">
+                                {{-- <div class="text-center">
                                     <a class="small" href="{{ route('register') }}"> {{ __('Register Your Account') }}</a>
-                                </div>
+                                </div> --}}
                             </div>
                         </form>
                     </div>
