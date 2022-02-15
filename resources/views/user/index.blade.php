@@ -1,5 +1,11 @@
 @extends('layouts.sbadmin2')
 
+@push('css')
+<style>
+    #myTable td {text-align: center; vertical-align: middle;}
+</style>
+@endpush
+
 {{-- @section('title')
     Daftar User
 @endsection --}}
@@ -18,7 +24,7 @@
 @if (session('error'))
     <div class="alert alert-danger">{{ session('error') }}</div>
 @endif
-<a href="#modalCreate" data-toggle='modal' class="btn btn-info btn-sm">Tambah User</a><br><br>
+<a href="#modalCreate" data-toggle='modal' class="btn btn-success btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Tambah User</a><br><br>
 
 <!-- CREATE WITH MODAL -->
 <div class="modal fade" id="modalCreate" tabindex="-1" role="basic" aria-hidden="true">
@@ -61,40 +67,41 @@
     </div>
 </div>
 
-<div class="row">
-    <div class="col-lg-12">
-        <div class="box">
-            <div class="box-body table-responsive">
-                <table id="myTable" class="table table-stiped table-bordered">
+<div class="card shadow mb-4">
+    <div class="card-header py-3"></div>
+    <div class="card-body">
+            <div class="table-responsive">
+                <table id="myTable" class="table table-bordered">
                     <thead>
-                        <th width="5%">No</th>
-                        <th>Nama</th>
-                        <th>Email</th>
-                        <th>Edit</th>
-                        <th>Delete</th>
+                        <tr style="text-align: center;">
+                            <th width="5%">No</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th width="15%"><i class="fa fa-cog"></i></th>
+                        </tr>
                     </thead>
                     <tbody>
                         @foreach($data as $d)
-                        <tr style="text-align: center;" id="tr_{{ $d->id }}">
+                        <tr>
                             <td>{{$d->id}}</td>
                             <td>{{$d->name}}</td>
                             <td>{{$d->email}}</td>
                             <td>
-                                <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-warning" onclick="EditForm({{ $d->id }})">Edit</a>
-                            </td>
-                            <td>
-                                <form role="form" method="POST" action="{{ url('user/'.$d->id) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <input type="submit" value="Delete" class="btn btn-xs btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false">
-                                </form>
+                                <div class="btn-group" role="group" aria-label="Basic example">
+                                    <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-flat btn-info" onclick="EditForm({{ $d->id }})"><i class="fa fa-pencil"></i></a>
+                                    <form role="form" method="POST" action="{{ url('user/'.$d->id) }}">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-xs btn-flat btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false"><i class="fa fa-trash"></i></button>
+                                        {{-- <input type="submit" value="Delete" class="btn btn-xs btn-flat btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false"> --}}
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
-        </div>
     </div>
 </div>
 

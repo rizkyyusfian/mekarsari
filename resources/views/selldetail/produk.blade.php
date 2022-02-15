@@ -21,7 +21,7 @@
                         @foreach ($produk as $key => $item)
                             <tr>
                                 <td width="5%">{{ $key+1 }}</td>
-                                <td><span class="label label-success">{{ $item->kode_produk }}</span></td>
+                                <td><span class="badge badge-success">{{ $item->kode_produk }}</span></td>
                                 <td>{{ $item->nama_produk }}</td>
                                 <td>{{ $item->harga_produk_jual }}</td>
                                 <td>

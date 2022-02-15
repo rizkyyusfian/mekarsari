@@ -12,15 +12,16 @@
     {{-- <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"> --}}
 
     <title>Mekar Sari</title>
-    
-
     <!-- Custom fonts for this template-->
     <link href="{{ asset('asset_backend/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="{{ asset('asset_backend/vendor/datatables/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet">
     <link href="{{ asset('asset_backend/bootstrap-icons1.7.0/bootstrap-icons.css')}}" rel="stylesheet" type="text/css">
 
+    {{-- ADMIN LTE --}}
     <link rel="stylesheet" href="{{ asset('/AdminLTE-2/dist/css/AdminLTE.min.css') }}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ asset('/AdminLTE-2/bower_components/font-awesome/css/font-awesome.min.css') }}">
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('asset_backend/css/sb-admin-2.min.css')}}" rel="stylesheet">
@@ -61,12 +62,32 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Menu
+                MASTER
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
             @can('access-permission')
             <li class="nav-item">
+                <a class="nav-link" href="{{ route('products.index') }}">
+                    <i class="fas fa-fw fa-cubes"></i>
+                    <span>Produk</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('categories.index') }}">
+                    <i class="fas fa-fw fa-cube"></i>
+                    <span>Kategori</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('suppliers.index') }}">
+                    <i class="fas fa-fw fa-truck"></i>
+                    <span>Supplier</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('customers.index') }}">
+                    <i class="fas fa-fw fa-address-card"></i>
+                    <span>Customer</span></a>
+            </li>
+            {{-- <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-fw fa-table"></i>
@@ -77,14 +98,42 @@
                         <a class="collapse-item" href="{{ route('products.index') }}">Produk</a>
                         <a class="collapse-item" href="{{ route('categories.index') }}">Kategori</a>
                         <a class="collapse-item"href="{{ route('suppliers.index') }}">Supplier</a>
-                        <a class="collapse-item"href="{{ route('customers.index') }}">Customer</a>
+                        <a class="collapse-item"href="{{ route('customers.index') }}"><i class="fas fa-fw fa-address-card"></i> Customer</a>
                     </div>
                 </div>
-            </li>
+            </li> --}}
             @endcan
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Transaksi
+            </div>
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
+                <a class="nav-link" href="{{ route('buy.index') }}">
+                    <i class="fas fa-fw fa-download"></i>
+                    <span>Data Pembelian</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('sell.index') }}">
+                    <i class="fas fa-fw fa-upload"></i>
+                    <span>Data Penjualan</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('transaksi.baru') }}">
+                    <i class="fas fa-fw fa-cash-register"></i>
+                    <span>Kasir</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('report.index') }}">
+                    <i class="fas fa-fw fa-file-pdf"></i>
+                    <span>Laporan</span></a>
+            </li>
+            {{-- <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
                     aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-fw fa-wrench"></i>
@@ -103,11 +152,20 @@
                         @endcan
                     </div>
                 </div>
-            </li>
+            </li> --}}
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                SYSTEM
+            </div>
+
             @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('user.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
+                    <i class="fas fa-fw fa-user"></i>
                     <span>User</span></a>
             </li>
             @endcan

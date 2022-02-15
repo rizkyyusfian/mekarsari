@@ -21,26 +21,26 @@ class SellDetailController extends Controller
         $customer = Customer::orderBy('nama_customer')->get();
         $diskon = 0; //Setting::first()->diskon ?? 0;
 
-        $sell_id = session('sellid');
-        $penjualan = Sell::find($sell_id);
-        $customerSelected = $penjualan->customer ?? new Customer();
-        return view('selldetail.index', compact('produk', 'customer', 'diskon', 'sell_id', 'penjualan', 'customerSelected'));
+        // $sell_id = session('sellid');
+        // $penjualan = Sell::find($sell_id);
+        // $customerSelected = $penjualan->customer ?? new Customer();
+        // return view('selldetail.index', compact('produk', 'customer', 'diskon', 'sell_id', 'penjualan', 'customerSelected'));
 
         // Cek apakah ada transaksi yang sedang berjalan
-        // if ($id_penjualan = session('sell_id')) {
-        //     $penjualan = Sell::find($id_penjualan);
-        //     $memberSelected = $penjualan->customer ?? new Customer();
+        if ($sell_id = session('sellid')) {
+            $penjualan = Sell::find($sell_id);
+            $customerSelected = $penjualan->customer ?? new Customer();
 
-        //     return view('selldetail.index', compact('produk', 'member', 'diskon', 'id_penjualan', 'penjualan', 'memberSelected'));
-        // } else {
-        //     if (auth()->user()->level == 1) {
-        //         return redirect()->route('transaksi.baru');
-        //     } else {
-        //         return redirect()->route('home');
-        //         return redirect()->route('transaksi.baru');
-        //     }
-        //     return redirect()->route('home');
-        // }
+            return view('selldetail.index', compact('produk', 'customer', 'diskon', 'sell_id', 'penjualan', 'customerSelected'));
+        } else {
+            if (auth()->user()->role == 'admin') {
+                return redirect()->route('transaksi.baru');
+            } else {
+                return redirect()->route('home');
+                return redirect()->route('transaksi.baru');
+            }
+            return redirect()->route('home');
+        }
     }
 
     public function data($id)
@@ -53,7 +53,7 @@ class SellDetailController extends Controller
 
         foreach ($detail as $item) {
             $row = array();
-            $row['kode_produk'] = '<span class="label label-success">'. $item->product['kode_produk'] .'</span';
+            $row['kode_produk'] = '<span class="badge badge-success">'. $item->product['kode_produk'] .'</span';
             $row['nama_produk'] = $item->product['nama_produk'];
             $row['harga_jual']  = 'Rp. '. format_uang($item->harga_jual);
             $row['jumlah']      = '<input type="number" class="form-control input-sm quantity" data-id="'. $item->id .'" value="'. $item->jumlah .'">';
