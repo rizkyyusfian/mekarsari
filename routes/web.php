@@ -83,5 +83,9 @@ Route::middleware(['auth'])->group(function(){
     Route::resource('/user', 'UserController');
     Route::get('/user/data', 'UserController@data')->name('user.data');
     Route::post('/user/EditForm','UserController@EditForm')->name('user.EditForm');
+
+    //ROUTE PROFIL
+    Route::get('/profil', 'UserController@profil')->name('user.profil');
+    Route::post('/profil', 'UserController@updateProfil')->name('user.update_profil');
     
 });

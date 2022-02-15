@@ -139,14 +139,6 @@ class UserController extends Controller
             }
         }
 
-        // if ($request->hasFile('foto')) {
-        //     $file = $request->file('foto');
-        //     $nama = 'logo-' . date('YmdHis') . '.' . $file->getClientOriginalExtension();
-        //     $file->move(public_path('/img'), $nama);
-
-        //     $user->foto = "/img/$nama";
-        // }
-
         $user->update();
         return response()->json($user, 200);
     }

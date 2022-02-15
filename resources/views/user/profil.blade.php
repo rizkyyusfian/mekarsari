@@ -1,13 +1,14 @@
-@extends('layouts.master')
+@extends('layouts.sbadmin2')
 
-@section('title')
+
+{{-- @section('title')
     Edit Profil
 @endsection
 
 @section('breadcrumb')
     @parent
     <li class="active">Edit Profil</li>
-@endsection
+@endsection --}}
 
 @section('content')
 <div class="row">
@@ -16,7 +17,7 @@
             <form action="{{ route('user.update_profil') }}" method="post" class="form-profil" data-toggle="validator" enctype="multipart/form-data">
                 @csrf
                 <div class="box-body">
-                    <div class="alert alert-info alert-dismissible" style="display: none;">
+                    <div class="alert alert-success alert-dismissible" style="display: none;">
                         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <i class="icon fa fa-check"></i> Perubahan berhasil disimpan
                     </div>
@@ -25,18 +26,6 @@
                         <div class="col-lg-6">
                             <input type="text" name="name" class="form-control" id="name" required autofocus value="{{ $profil->name }}">
                             <span class="help-block with-errors"></span>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <label for="foto" class="col-lg-2 control-label">Profil</label>
-                        <div class="col-lg-4">
-                            <input type="file" name="foto" class="form-control" id="foto"
-                                onchange="preview('.tampil-foto', this.files[0])">
-                            <span class="help-block with-errors"></span>
-                            <br>
-                            <div class="tampil-foto">
-                                <img src="{{ url($profil->foto ?? '/') }}" width="200">
-                            </div>
                         </div>
                     </div>
                     <div class="form-group row">
@@ -93,8 +82,6 @@
                 })
                 .done(response => {
                     $('[name=name]').val(response.name);
-                    $('.tampil-foto').html(`<img src="{{ url('/') }}${response.foto}" width="200">`);
-                    $('.img-profil').attr('src', `{{ url('/') }}/${response.foto}`);
 
                     $('.alert').fadeIn();
                     setTimeout(() => {
