@@ -5,10 +5,10 @@
 <h1 class="h3 mb-2 text-gray-800">CATEGORY</h1>
 <p class="mb-4">DataTables is a third party plugin that is used to generate the demo table below. For more information about DataTables, please visit the <a target="_blank" href="https://datatables.net">official DataTables documentation</a>.</p>
 @if (session('status'))
-    <div class="note note-success">{{ session('status') }}</div>
+    <div class="alert alert-success alert-dismissible" style="display: none;">{{ session('status') }}</div>
 @endif
 @if (session('error'))
-    <div class="note note-danger">{{ session('error') }}</div>
+    <div class="alert alert-danger alert-dismissible" style="display: none;">{{ session('error') }}</div>
 @endif
 <a href="{{ url('categories/create') }}" class="btn btn-info btn-sm"> Tambah Category</a><br><br>
 <a href="#modalCreate" data-toggle='modal' class="btn btn-info btn-sm">+ Category with Modal</a><br><br>
