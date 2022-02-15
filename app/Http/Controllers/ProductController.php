@@ -150,9 +150,18 @@ class ProductController extends Controller
         $id=$request->get("id");
         $data=Product::find($id);
         $cat=Category::all();
-        // $sup=Supplier::all();
         return response()->json(array(
             'status'=>'oke',
             'msg'=>view('product.EditForm',compact('data','cat'))->render()),200);
+    }
+
+    public function deleteSelected(Request $request)
+    {
+        foreach ($request->product_id as $id) {
+            $produk = Product::find($id);
+            $produk->delete();
+        }
+
+        return response(null, 204);
     }
 }

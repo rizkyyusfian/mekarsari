@@ -12,12 +12,13 @@
 @endif
 <a href="{{ url('products/create') }}" class="btn btn-info btn-sm"> Tambah Product</a><br><br>
 <a href="#modalCreate" data-toggle='modal' class="btn btn-info btn-sm">+ Product with Modal</a><br><br>
+{{-- <button onclick="deleteSelected('{{ route('product.delete_selected') }}')" class="btn btn-danger btn-xs btn-flat"><i class="fa fa-trash"></i> Hapus</button> --}}
 
 <!-- CREATE WITH MODAL -->
 <div class="modal fade" id="modalCreate" tabindex="-1" role="basic" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content" >
-            <form role="form" method="POST" action="{{ url('products') }}" enctype="multipart/form-data">
+            <form role="form" method="POST" action="{{ url('products') }}" enctype="multipart/form-data" class="form-produk">
                 @csrf
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
@@ -93,6 +94,9 @@
             <table class="table table-bordered" id="myTable" width="100%" cellspacing="0">
                 <thead>
                     <tr style="text-align: center;">
+                        {{-- <th width="5%">
+                            <input type="checkbox" name="select_all" id="select_all">
+                        </th> --}}
                         <th width="5%">Id</th>
                         <th>Kode</th>
                         <th>Nama</th>
@@ -109,6 +113,7 @@
                 <tbody>
                     @foreach($data as $d)
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
+                        {{-- <td><input type="checkbox" name="product_id[]" value="'{{$d->id}}'"></td> --}}
                         <td>{{$d->id}}</td>
                         <td>{{$d->kode_produk}}</td>
                         <td>{{$d->nama_produk}}</td>
@@ -140,8 +145,14 @@
 
 @section('javascript')
 <script>
-function EditForm(id)
-{
+
+// $(function () {
+//     $('[name=select_all]').on('click', function () {
+//             $(':checkbox').prop('checked', this.checked);
+//         });
+// });
+    
+function EditForm(id) {
   $.ajax({
     type:'POST',
     url:'{{route("product.EditForm")}}',
@@ -153,5 +164,23 @@ function EditForm(id)
     }
   });
 }
+
+function deleteSelected(url) {
+        if ($('input:checked').length > 1) {
+            if (confirm('Yakin ingin menghapus data terpilih?')) {
+                $.post(url, $('.form-produk').serialize())
+                    .done((response) => {
+                        table.ajax.reload();
+                    })
+                    .fail((errors) => {
+                        alert('Tidak dapat menghapus data');
+                        return;
+                    });
+            }
+        } else {
+            alert('Pilih data yang akan dihapus');
+            return;
+        }
+    }
 </script>
 @endsection

@@ -6,6 +6,7 @@ use App\Sell;
 use App\SellDetail;
 use App\Product;
 use Illuminate\Http\Request;
+use PDF;
 
 class SellController extends Controller
 {
@@ -213,30 +214,30 @@ class SellController extends Controller
 
     public function notaKecil()
     {
-        $setting = Setting::first();
-        $penjualan = Penjualan::find(session('sellid'));
+        // $setting = Setting::first();
+        $penjualan = Sell::find(session('sellid'));
         if (! $penjualan) {
             abort(404);
         }
-        $detail = PenjualanDetail::with('produk')
-            ->where('id_penjualan', session('sellid'))
+        $detail = SellDetail::with('product')
+            ->where('sell_id', session('sellid'))
             ->get();
         
-        return view('penjualan.nota_kecil', compact('setting', 'penjualan', 'detail'));
+        return view('sell.nota_kecil', compact('penjualan', 'detail'));
     }
 
     public function notaBesar()
     {
-        $setting = Setting::first();
-        $penjualan = Penjualan::find(session('sellid'));
+        // $setting = Setting::first();
+        $penjualan = Sell::find(session('sellid'));
         if (! $penjualan) {
             abort(404);
         }
-        $detail = PenjualanDetail::with('produk')
-            ->where('id_penjualan', session('sellid'))
+        $detail = SellDetail::with('product')
+            ->where('sell_id', session('sellid'))
             ->get();
 
-        $pdf = PDF::loadView('penjualan.nota_besar', compact('setting', 'penjualan', 'detail'));
+        $pdf = PDF::loadView('sell.nota_besar', compact('penjualan', 'detail'));
         $pdf->setPaper(0,0,609,440, 'potrait');
         return $pdf->stream('Transaksi-'. date('Y-m-d-his') .'.pdf');
     }

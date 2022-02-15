@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function(){
     //ROUTE PRODUCT
     Route::resource('products', 'ProductController');
     Route::post('/product/EditForm','ProductController@EditForm')->name('product.EditForm');
+    Route::post('/produk/delete-selected', 'ProductController@deleteSelected')->name('product.delete_selected');
 
     //ROUTE SUPPLIER
     Route::resource('suppliers', 'SupplierController');
@@ -77,4 +78,10 @@ Route::middleware(['auth'])->group(function(){
     Route::get('/report', 'ReportController@index')->name('report.index');
     Route::get('/report/data/{awal}/{akhir}', 'ReportController@data')->name('report.data');
     Route::get('/report/pdf/{awal}/{akhir}', 'ReportController@exportPDF')->name('report.export_pdf');
+
+    //ROUTE USER
+    Route::resource('/user', 'UserController');
+    Route::get('/user/data', 'UserController@data')->name('user.data');
+    Route::post('/user/EditForm','UserController@EditForm')->name('user.EditForm');
+    
 });

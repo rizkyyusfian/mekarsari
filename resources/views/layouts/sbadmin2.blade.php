@@ -104,12 +104,13 @@
                     </div>
                 </div>
             </li>
-
+            @can('access-permission')
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('products.index') }}">
+                <a class="nav-link" href="{{ route('user.index') }}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>User</span></a>
             </li>
+            @endcan
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
@@ -274,7 +275,10 @@
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/jquery.dataTables.min.js')}}"></script>
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/dataTables.bootstrap4.min.js')}}"></script>
     
+    <!-- Validator -->
+    <script src="{{ asset('js/validator.min.js') }}"></script>
     
+    <!-- Moment -->
     <script src="{{ asset('AdminLTE-2/bower_components/moment/min/moment.min.js') }}"></script>
     
     <script>

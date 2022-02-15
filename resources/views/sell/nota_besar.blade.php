@@ -31,9 +31,10 @@
     <table width="100%">
         <tr>
             <td rowspan="4" width="60%">
-                <img src="{{ public_path($setting->path_logo) }}" alt="{{ $setting->path_logo }}" width="120">
+                {{-- <img src="{{ public_path($setting->path_logo) }}" alt="{{ $setting->path_logo }}" width="120"> --}}
                 <br>
-                {{ $setting->alamat }}
+                {{-- {{ $setting->alamat }} --}}
+                Jl. Prof. Dr. Ida Bagus Mantra No. 234, Ketewel, Kecamatan Sukawati Kabupaten Gianyar, Bali
                 <br>
                 <br>
             </td>
@@ -42,7 +43,7 @@
         </tr>
         <tr>
             <td>Kode Member</td>
-            <td>: {{ $penjualan->member->kode_member ?? '' }}</td>
+            <td>: {{ $penjualan->customer->kode_customer ?? '' }}</td>
         </tr>
     </table>
 
@@ -62,8 +63,8 @@
             @foreach ($detail as $key => $item)
                 <tr>
                     <td class="text-center">{{ $key+1 }}</td>
-                    <td>{{ $item->produk->nama_produk }}</td>
-                    <td>{{ $item->produk->kode_produk }}</td>
+                    <td>{{ $item->product->nama_produk }}</td>
+                    <td>{{ $item->product->kode_produk }}</td>
                     <td class="text-right">{{ format_uang($item->harga_jual) }}</td>
                     <td class="text-right">{{ format_uang($item->jumlah) }}</td>
                     <td class="text-right">{{ $item->diskon }}</td>
