@@ -12,12 +12,15 @@
     {{-- <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"> --}}
 
     <title>Mekar Sari</title>
+    
 
     <!-- Custom fonts for this template-->
     <link href="{{ asset('asset_backend/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="{{ asset('asset_backend/vendor/datatables/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet">
     <link href="{{ asset('asset_backend/bootstrap-icons1.7.0/bootstrap-icons.css')}}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" href="{{ asset('/AdminLTE-2/dist/css/AdminLTE.min.css') }}">
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('asset_backend/css/sb-admin-2.min.css')}}" rel="stylesheet">
@@ -270,17 +273,21 @@
     <!-- Page level plugins -->
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/jquery.dataTables.min.js')}}"></script>
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/dataTables.bootstrap4.min.js')}}"></script>
+    
+    
+    <script src="{{ asset('AdminLTE-2/bower_components/moment/min/moment.min.js') }}"></script>
+    
     <script>
         jQuery(document).ready(function() {    
             $('#myTable').DataTable();
         });
     </script>
-    {{-- <script>
+    <script>
         function preview(selector, temporaryFile, width = 200)  {
             $(selector).empty();
             $(selector).append(`<img src="${window.URL.createObjectURL(temporaryFile)}" width="${width}">`);
         }
-    </script> --}}
+    </script>
     @stack('scripts')
 </body>
 </html>
