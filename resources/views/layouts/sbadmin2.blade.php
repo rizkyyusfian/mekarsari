@@ -57,6 +57,10 @@
                     <span>Dashboard</span></a>
             </li>
 
+            
+
+            <!-- Nav Item - Pages Collapse Menu -->
+            @can('access-permission')
             <!-- Divider -->
             <hr class="sidebar-divider">
 
@@ -64,9 +68,6 @@
             <div class="sidebar-heading">
                 MASTER
             </div>
-
-            <!-- Nav Item - Pages Collapse Menu -->
-            @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('products.index') }}">
                     <i class="fas fa-fw fa-cubes"></i>
@@ -113,11 +114,13 @@
             </div>
 
             <!-- Nav Item - Utilities Collapse Menu -->
+            @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('buy.index') }}">
                     <i class="fas fa-fw fa-download"></i>
                     <span>Data Pembelian</span></a>
             </li>
+            @endcan
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('sell.index') }}">
                     <i class="fas fa-fw fa-upload"></i>
@@ -128,11 +131,13 @@
                     <i class="fas fa-fw fa-cash-register"></i>
                     <span>Kasir</span></a>
             </li>
+            @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('report.index') }}">
                     <i class="fas fa-fw fa-file-pdf"></i>
                     <span>Laporan</span></a>
             </li>
+            @endcan
             {{-- <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
                     aria-expanded="true" aria-controls="collapseUtilities">
@@ -154,6 +159,9 @@
                 </div>
             </li> --}}
 
+            
+
+            @can('access-permission')
             <!-- Divider -->
             <hr class="sidebar-divider">
 
@@ -161,8 +169,6 @@
             <div class="sidebar-heading">
                 SYSTEM
             </div>
-
-            @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('user.index') }}">
                     <i class="fas fa-fw fa-user"></i>

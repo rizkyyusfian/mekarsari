@@ -33,7 +33,7 @@
             <td rowspan="4" width="60%">
                 <img src="{{ public_path($setting->path_logo) }}" alt="{{ $setting->path_logo }}" width="120">
                 <br>
-                {{ $setting->alamat }}
+                {{ $setting->alamat_perusahaan }}
                 <br>
                 <br>
             </td>
