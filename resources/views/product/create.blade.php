@@ -1,4 +1,4 @@
-@extends('layoutsbackend.sbadmin2')
+@extends('layouts.sbadmin2')
 
 @section('content')
 <h1 class="h3 mb-2 text-gray-800">SUPPLIER</h1>
@@ -17,6 +17,15 @@
               <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" required>
           </div>
           <div class="form-group">
+            <label >Kategori</label>
+            <select class="form-control" id='category_id' name='category_id'>
+            <option value="">Choose</option>
+            @foreach($cat as $c)
+            <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
+            @endforeach
+            </select>
+        </div>
+          <div class="form-group">
               <label>Harga Beli</label>
               <input type="number" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your phone number" required>
           </div>
@@ -24,27 +33,13 @@
             <label>Harga Jual</label>
             <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your phone number" required>
         </div>
+        <div class="form-group">
+            <label>Diskon (%)</label>
+            <input type="number" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="0">
+        </div>
           <div class="form-group">
               <label >Stok</label>
               <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your phone number" required>
-          </div>
-          <div class="form-group">
-              <label >Supplier</label>
-              <select class="form-control" id='supplier_id' name='supplier_id'>
-              <option value="">Choose</option>
-              @foreach($sup as $s)
-              <option value="{{ $s->id }}">{{ $s->nama_supplier }}</option>
-              @endforeach
-              </select>
-          </div>
-          <div class="form-group">
-              <label >Kategori</label>
-              <select class="form-control" id='category_id' name='category_id'>
-              <option value="">Choose</option>
-              @foreach($cat as $c)
-              <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
-              @endforeach
-              </select>
           </div>
           <div class="form-group">
               <label>Foto</label>

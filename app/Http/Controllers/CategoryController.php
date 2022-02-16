@@ -15,6 +15,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
+        $this->authorize('access-permission');
         return view('category.index',["data"=>Category::all()]);
     }
 

@@ -10,7 +10,7 @@ class Sell extends Model
     protected $primaryKey = 'id';
     protected $guarded = [];
 
-    public function member()
+    public function customer()
     {
         return $this->hasOne('App\Customer', 'id', 'customer_id');
     }

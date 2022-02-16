@@ -8,17 +8,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"> --}}
 
     <title>Mekar Sari</title>
-
     <!-- Custom fonts for this template-->
     <link href="{{ asset('asset_backend/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="{{ asset('asset_backend/vendor/datatables/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet">
     <link href="{{ asset('asset_backend/bootstrap-icons1.7.0/bootstrap-icons.css')}}" rel="stylesheet" type="text/css">
 
+    {{-- ADMIN LTE --}}
+    <link rel="stylesheet" href="{{ asset('/AdminLTE-2/dist/css/AdminLTE.min.css') }}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{{ asset('/AdminLTE-2/bower_components/font-awesome/css/font-awesome.min.css') }}">
+
     <!-- Custom styles for this template-->
     <link href="{{ asset('asset_backend/css/sb-admin-2.min.css')}}" rel="stylesheet">
+    
     @yield('javascript')
     @yield('customstyle')
     @stack('css')
@@ -55,11 +62,32 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Menu
+                MASTER
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
+            @can('access-permission')
             <li class="nav-item">
+                <a class="nav-link" href="{{ route('products.index') }}">
+                    <i class="fas fa-fw fa-cubes"></i>
+                    <span>Produk</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('categories.index') }}">
+                    <i class="fas fa-fw fa-cube"></i>
+                    <span>Kategori</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('suppliers.index') }}">
+                    <i class="fas fa-fw fa-truck"></i>
+                    <span>Supplier</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('customers.index') }}">
+                    <i class="fas fa-fw fa-address-card"></i>
+                    <span>Customer</span></a>
+            </li>
+            {{-- <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-fw fa-table"></i>
@@ -70,13 +98,42 @@
                         <a class="collapse-item" href="{{ route('products.index') }}">Produk</a>
                         <a class="collapse-item" href="{{ route('categories.index') }}">Kategori</a>
                         <a class="collapse-item"href="{{ route('suppliers.index') }}">Supplier</a>
-                        <a class="collapse-item"href="{{ route('customers.index') }}">Customer</a>
+                        <a class="collapse-item"href="{{ route('customers.index') }}"><i class="fas fa-fw fa-address-card"></i> Customer</a>
                     </div>
                 </div>
-            </li>
+            </li> --}}
+            @endcan
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Transaksi
+            </div>
 
             <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
+                <a class="nav-link" href="{{ route('buy.index') }}">
+                    <i class="fas fa-fw fa-download"></i>
+                    <span>Data Pembelian</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('sell.index') }}">
+                    <i class="fas fa-fw fa-upload"></i>
+                    <span>Data Penjualan</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('transaksi.baru') }}">
+                    <i class="fas fa-fw fa-cash-register"></i>
+                    <span>Kasir</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('report.index') }}">
+                    <i class="fas fa-fw fa-file-pdf"></i>
+                    <span>Laporan</span></a>
+            </li>
+            {{-- <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
                     aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-fw fa-wrench"></i>
@@ -85,18 +142,33 @@
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('buy.index') }}">Buy</a>
-                        <a class="collapse-item" href="{{ route('buydetail.index') }}">Buy Detail</a>
-                        <a class="collapse-item" href="utilities-border.html">Laporan Penjualan</a>
+                        @can('access-permission')
+                        <a class="collapse-item" href="{{ route('buy.index') }}">Data Pembelian</a>
+                        @endcan
+                        <a class="collapse-item" href="{{ route('sell.index') }}">Data Penjualan</a>
+                        <a class="collapse-item" href="{{ route('transaksi.baru') }}">Kasir</a>
+                        @can('access-permission')
+                        <a class="collapse-item" href="{{ route('report.index') }}">Laporan</a>
+                        @endcan
                     </div>
                 </div>
-            </li>
+            </li> --}}
 
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                SYSTEM
+            </div>
+
+            @can('access-permission')
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('products.index') }}">
-                    <i class="fas fa-fw fa-table"></i>
+                <a class="nav-link" href="{{ route('user.index') }}">
+                    <i class="fas fa-fw fa-user"></i>
                     <span>User</span></a>
             </li>
+            @endcan
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
@@ -155,33 +227,41 @@
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                                    {{ Auth::user()->name ?? '' }}
+                                </span>
                                 <img class="img-profile rounded-circle"
                                     src="{{ asset('asset_backend/img/undraw_profile.svg')}}">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="{{ route('user.profil') }}">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Profile
                                 </a>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="/">
                                     <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Settings
                                 </a>
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Activity Log
-                                </a>
+                                
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
-                                </a>
+
+                                @if(Auth::user())
+                                    
+                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                        Logout
+                                    </a>
+                                @else
+                                    
+                                    <a class="dropdown-item" href="/home">
+                                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                        Login
+                                    </a>
+                                @endif
                             </div>
                         </li>
-
                     </ul>
 
                 </nav>
@@ -231,12 +311,14 @@
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <input type="submit" class="btn btn-primary btn-xs" value="Logout">
+                    </form>
                 </div>
             </div>
         </div>
     </div>
-
     <!-- Bootstrap core JavaScript-->
     <script src="{{ asset('asset_backend/vendor/jquery/jquery.min.js')}}"></script>
     <script src="{{ asset('asset_backend/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
@@ -250,10 +332,23 @@
     <!-- Page level plugins -->
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/jquery.dataTables.min.js')}}"></script>
     <script type="text/javascript" src="{{ asset('asset_backend/vendor/datatables/js/dataTables.bootstrap4.min.js')}}"></script>
+    
+    <!-- Validator -->
+    <script src="{{ asset('js/validator.min.js') }}"></script>
+    
+    <!-- Moment -->
+    <script src="{{ asset('AdminLTE-2/bower_components/moment/min/moment.min.js') }}"></script>
+    
     <script>
         jQuery(document).ready(function() {    
             $('#myTable').DataTable();
         });
+    </script>
+    <script>
+        function preview(selector, temporaryFile, width = 200)  {
+            $(selector).empty();
+            $(selector).append(`<img src="${window.URL.createObjectURL(temporaryFile)}" width="${width}">`);
+        }
     </script>
     @stack('scripts')
 </body>

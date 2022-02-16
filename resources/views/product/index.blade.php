@@ -1,23 +1,31 @@
-@extends('layoutsbackend.sbadmin2')
+@extends('layouts.sbadmin2')
+
+@push('css')
+<style>
+    #myTable td {text-align: center; vertical-align: middle;}
+</style>
+@endpush
+
+{{-- @section('title')
+    Daftar Produk
+@endsection --}}
 
 @section('content')
 <!-- Page Heading -->
-<h1 class="h3 mb-2 text-gray-800">PRODUCT</h1>
-<p class="mb-4">DataTables is a third party plugin that is used to generate the demo table below. For more information about DataTables, please visit the <a target="_blank" href="https://datatables.net">official DataTables documentation</a>.</p>
+<h1 class="h3 mb-2 text-gray-800">Daftar Produk</h1>
 @if (session('status'))
-    <div class="note note-success">{{ session('status') }}</div>
+    <div class="alert alert-success alert-dismissible" style="display: none;">{{ session('status') }}</div>
 @endif
 @if (session('error'))
-    <div class="note note-danger">{{ session('error') }}</div>
+    <div class="alert alert-danger alert-dismissible" style="display: none;">{{ session('error') }}</div>
 @endif
-<a href="{{ url('products/create') }}" class="btn btn-info btn-sm"> Tambah Product</a><br><br>
-<a href="#modalCreate" data-toggle='modal' class="btn btn-info btn-sm">+ Product with Modal</a><br><br>
+<a href="#modalCreate" data-toggle='modal' class="btn btn-success btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Tambah Produk</a><br><br>
 
 <!-- CREATE WITH MODAL -->
 <div class="modal fade" id="modalCreate" tabindex="-1" role="basic" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content" >
-            <form role="form" method="POST" action="{{ url('products') }}" enctype="multipart/form-data">
+            <form role="form" method="POST" action="{{ url('products') }}" enctype="multipart/form-data" class="form-produk">
                 @csrf
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
@@ -27,8 +35,17 @@
                     @csrf
                     <div class="form-body">
                         <div class="form-group">
-                            <label >Nama</label>
+                            <label>Nama</label>
                             <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label >Kategori</label>
+                            <select class="form-control" id='category_id' name='category_id'>
+                            <option value="">Choose</option>
+                            @foreach($cat as $c)
+                            <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
+                            @endforeach
+                            </select>
                         </div>
                         <div class="form-group">
                             <label>Harga Beli</label>
@@ -39,26 +56,12 @@
                             <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your sell price" required>
                         </div>
                         <div class="form-group">
+                            <label>Diskon (%)</label>
+                            <input type="number" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="0">
+                        </div>
+                        <div class="form-group">
                             <label >Stok</label>
                             <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your phone number" required>
-                        </div>
-                        <div class="form-group">
-                            <label >Supplier</label>
-                            <select class="form-control" id='supplier_id' name='supplier_id'>
-                            <option value="">Choose</option>
-                            @foreach($sup as $s)
-                            <option value="{{ $s->id }}">{{ $s->nama_supplier }}</option>
-                            @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label >Kategori</label>
-                            <select class="form-control" id='category_id' name='category_id'>
-                            <option value="">Choose</option>
-                            @foreach($cat as $c)
-                            <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
-                            @endforeach
-                            </select>
                         </div>
                         <div class="form-group">
                             <label>Foto</label>
@@ -90,46 +93,50 @@
 
 <!-- DataTales Example -->
 <div class="card shadow mb-4">
-    <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
-    </div>
+    <div class="card-header py-3"></div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-bordered" id="myTable" width="100%" cellspacing="0">
+            <table class="table table-bordered" id="myTable">
                 <thead>
                     <tr style="text-align: center;">
-                        <th>Id</th>
+                        {{-- <th width="5%">
+                            <input type="checkbox" name="select_all" id="select_all">
+                        </th> --}}
+                        <th width="5%">Id</th>
+                        <th width="10%">Kode</th>
                         <th>Nama</th>
-                        <th>Harga Beli</th>
-                        <th>Harga Jual</th>
-                        <th>Stok</th>
-                        <th>Supplier</th>
                         <th>Kategori</th>
+                        <th width="10%">Harga Beli</th>
+                        <th width="10%">Harga Jual</th>
+                        <th width="5%">Diskon</th>
+                        <th width="5%">Stok</th>
                         <th>Foto</th>
-                        <th>Edit</th>
-                        <th>Delete</th>
+                        <th width="15%"><i class="fa fa-cog"></i></th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($data as $d)
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
+                        {{-- <td><input type="checkbox" name="product_id[]" value="'{{$d->id}}'"></td> --}}
                         <td>{{$d->id}}</td>
+                        <td><span class="badge  badge-success">{{$d->kode_produk}}</span></td>
                         <td>{{$d->nama_produk}}</td>
-                        <td>{{$d->harga_produk_beli}}</td>
-                        <td>{{$d->harga_produk_jual}}</td>
-                        <td>{{$d->stok_produk}}</td>
-                        <td>{{$d->Supplier->nama_supplier}}</td>
                         <td>{{$d->Category->nama_kategori}}</td>
+                        <td>Rp. {{format_uang($d->harga_produk_beli)}}</td>
+                        <td>Rp. {{format_uang($d->harga_produk_jual)}}</td>
+                        <td>{{$d->diskon_produk}}%</td>
+                        <td>{{$d->stok_produk}}</td>
                         <td><img src="{{asset('data_mekarsari/image/product/'.$d->foto_produk)}}" height='40px'/></td>
                         <td>
-                            <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-warning" onclick="EditForm({{ $d->id }})">Edit</a>
-                        </td>
-                        <td>
-                            <form role="form" method="POST" action="{{ url('products/'.$d->id) }}">
-                                @csrf
-                                @method('DELETE')
-                                <input type="submit" value="Delete" class="btn btn-xs btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false">
-                            </form>
+                            <div class="btn-group" role="group" aria-label="Basic example">
+                                <a href="#modalEdit" data-toggle="modal" class="btn btn-xs btn-flat btn-info" onclick="EditForm({{ $d->id }})"><i class="fa fa-pencil"></i></a>
+                                <form role="form" method="POST" action="{{ url('products/'.$d->id) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-xs btn-flat btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false"><i class="fa fa-trash"></i></button>
+                                    {{-- <input type="submit" value="Delete" class="btn btn-xs btn-flat btn-danger" onclick="if(!confirm('apakah anda yakin ingin menghapus data ini?')) return false"> --}}
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     @endforeach
@@ -143,8 +150,14 @@
 
 @section('javascript')
 <script>
-function EditForm(id)
-{
+
+// $(function () {
+//     $('[name=select_all]').on('click', function () {
+//             $(':checkbox').prop('checked', this.checked);
+//         });
+// });
+    
+function EditForm(id) {
   $.ajax({
     type:'POST',
     url:'{{route("product.EditForm")}}',
@@ -156,5 +169,23 @@ function EditForm(id)
     }
   });
 }
+
+function deleteSelected(url) {
+        if ($('input:checked').length > 1) {
+            if (confirm('Yakin ingin menghapus data terpilih?')) {
+                $.post(url, $('.form-produk').serialize())
+                    .done((response) => {
+                        table.ajax.reload();
+                    })
+                    .fail((errors) => {
+                        alert('Tidak dapat menghapus data');
+                        return;
+                    });
+            }
+        } else {
+            alert('Pilih data yang akan dihapus');
+            return;
+        }
+    }
 </script>
 @endsection

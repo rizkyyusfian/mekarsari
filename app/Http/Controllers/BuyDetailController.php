@@ -17,42 +17,42 @@ class BuyDetailController extends Controller
      */
     public function index()
     {
-        $id = session('id');
+        $buy_id = session('buyid');
         $product = Product::orderBy('nama_produk')->get();
         $supplier = Supplier::find(session('supplier_id'));
-        // $diskon = Buy::find($id)->diskon ?? 0;
+        $diskon = Buy::find($buy_id)->diskon ?? 0;
 
         if (! $supplier) {
             abort(404);
         }
 
-        return view('buydetail.index', compact('id', 'product', 'supplier'));
+        return view('buydetail.index', compact('buy_id', 'product', 'supplier', 'diskon'));
     }
 
     public function data($id)
     {
-        $detail = BuyDetail::with('product')
-            ->where('buy_id', $id)
-            ->get();
+        $detail = BuyDetail::with('product')->where('buy_id', $id)->get();
         $data = array();
         $total = 0;
         $total_item = 0;
 
         foreach ($detail as $item) {
             $row = array();
+            $row['kode_produk'] = '<span class="label label-success">'. $item->product['kode_produk'] .'</span';
             $row['nama_produk'] = $item->product['nama_produk'];
-            $row['harga_produk_beli']  = 'Rp. '. format_uang($item->harga_beli);
+            $row['harga_beli']  = 'Rp. '. format_uang($item->harga_beli);
             $row['jumlah']      = '<input type="number" class="form-control input-sm quantity" data-id="'. $item->id .'" value="'. $item->jumlah .'">';
             $row['subtotal']    = 'Rp. '. format_uang($item->subtotal);
-            $row['aksi']        = '<div class="btn-group">
-                                    <button onclick="deleteData(`'. route('buydetail.destroy', $item->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button>
-                                </div>';
+            $row['aksi']        = '<div class="btn-group"><button onclick="deleteData(`'. route('buydetail.destroy', $item->id) .'`)" class="btn btn-xs btn-danger btn-flat"><i class="fa fa-trash"></i></button></div>';
             $data[] = $row;
 
             $total += $item->harga_beli * $item->jumlah;
             $total_item += $item->jumlah;
         }
         $data[] = [
+            'kode_produk' => '
+                <div class="total hide">'. $total .'</div>
+                <div class="total_item hide">'. $total_item .'</div>',
             'nama_produk' => '',
             'harga_beli'  => '',
             'jumlah'      => '',
@@ -63,7 +63,7 @@ class BuyDetailController extends Controller
         return datatables()
             ->of($data)
             ->addIndexColumn()
-            ->rawColumns(['aksi', 'jumlah'])
+            ->rawColumns(['aksi', 'kode_produk', 'jumlah'])
             ->make(true);
     }
 
@@ -91,7 +91,7 @@ class BuyDetailController extends Controller
         }
 
         $detail = new BuyDetail();
-        $detail->buy_id = $request->id;
+        $detail->buy_id = $request->buy_id;
         $detail->product_id = $product->id;
         $detail->harga_beli = $product->harga_produk_beli;
         $detail->jumlah = 1;
@@ -130,12 +130,12 @@ class BuyDetailController extends Controller
      * @param  \App\BuyDetail  $buyDetail
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, BuyDetail $buyDetail)
+    public function update(Request $request, $buyDetail)
     {
         $detail = BuyDetail::find($buyDetail);
         $detail->jumlah = $request->jumlah;
         $detail->subtotal = $detail->harga_beli * $request->jumlah;
-        $detail->update();
+        $detail->save();
     }
 
     /**
@@ -144,7 +144,7 @@ class BuyDetailController extends Controller
      * @param  \App\BuyDetail  $buyDetail
      * @return \Illuminate\Http\Response
      */
-    public function destroy(BuyDetail $buyDetail)
+    public function destroy($buyDetail)
     {
         $detail = BuyDetail::find($buyDetail);
         $detail->delete();
@@ -152,16 +152,16 @@ class BuyDetailController extends Controller
         return response(null, 204);
     }
 
-    public function loadForm($total)
+    public function loadForm($diskon, $total)
     {
-        $bayar = $total;
+        $bayar = $total - ($diskon / 100 * $total);
         $data  = [
             'totalrp' => format_uang($total),
             'bayar' => $bayar,
             'bayarrp' => format_uang($bayar),
             'terbilang' => ucwords(terbilang($bayar). ' Rupiah')
         ];
-        dd($data);
-        // return response()->json($data);
+        // dd($data);
+        return response()->json($data);
     }
 }

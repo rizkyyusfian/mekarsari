@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Supplier extends Model
 {
     protected $table = 'suppliers';
-    // public $timestamps = false;
+    public $timestamps = true;
 
-    public function product()
-    {
-    	return $this->hasMany('App\Product', 'supplier_id', 'id');
-    }
+    // public function product()
+    // {
+    // 	return $this->hasMany('App\Product', 'supplier_id', 'id');
+    // }
 }

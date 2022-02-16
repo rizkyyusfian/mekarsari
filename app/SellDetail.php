@@ -10,7 +10,7 @@ class SellDetail extends Model
     protected $primaryKey = 'id';
     protected $guarded = [];
 
-    public function produk()
+    public function product()
     {
         return $this->hasOne('App\Product', 'id', 'product_id');
     }

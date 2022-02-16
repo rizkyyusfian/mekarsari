@@ -1,4 +1,4 @@
-@extends('layoutsbackend.sbadmin2')
+@extends('layouts.sbadmin2')
 
 {{-- @section('title')
     Transaksi Pembelian
@@ -9,12 +9,15 @@
     .tampil-bayar {
         font-size: 5em;
         text-align: center;
-        height: 100px;
+        /* height: 100px; */
+        color: #f0f0f0;
     }
 
     .tampil-terbilang {
         padding: 10px;
         background: #f0f0f0;
+        color:black;
+        text-align: center;
     }
 
     .table-pembelian tbody tr:last-child {
@@ -57,16 +60,16 @@
                 </table>
             </div>
             <div class="box-body">
-                    
+                  <br>
                 <form class="form-produk">
                     @csrf
                     <div class="form-group row">
-                        <label for="nama_produk" class="col-lg-2">Nama Produk</label>
+                        <label for="kode_produk" class="col-lg-2">Kode Produk</label>
                         <div class="col-lg-5">
                             <div class="input-group">
-                                <input type="hidden" name="id" id="id" value="{{ $id }}">
+                                <input type="hidden" name="buy_id" id="buy_id" value="{{ $buy_id }}">
                                 <input type="hidden" name="id_produk" id="id_produk">
-                                <input type="text" class="form-control" name="nama_produk" id="nama_produk">
+                                <input type="text" class="form-control" name="kode_produk" id="kode_produk">
                                 <span class="input-group-btn">
                                     <button onclick="tampilProduk()" class="btn btn-info btn-flat" type="button"><i class="fa fa-arrow-right"></i></button>
                                 </span>
@@ -78,6 +81,7 @@
                 <table class="table table-stiped table-bordered table-pembelian">
                     <thead>
                         <th width="5%">No</th>
+                        <th>Kode</th>
                         <th>Nama</th>
                         <th>Harga</th>
                         <th width="15%">Jumlah</th>
@@ -94,7 +98,7 @@
                     <div class="col-lg-4">
                         <form action="{{ route('buy.store') }}" class="form-pembelian" method="post">
                             @csrf
-                            <input type="hidden" name="buy_id" value="{{ $id }}">
+                            <input type="hidden" name="buy_id" value="{{ $buy_id }}">
                             <input type="hidden" name="total" id="total">
                             <input type="hidden" name="total_item" id="total_item">
                             <input type="hidden" name="bayar" id="bayar">
@@ -106,18 +110,23 @@
                                 </div>
                             </div>
                             <div class="form-group row">
+                                <label for="diskon" class="col-lg-2 control-label">Diskon</label>
+                                <div class="col-lg-8">
+                                    <input type="number" name="diskon" id="diskon" class="form-control" value="{{ $diskon }}">
+                                </div>
+                            </div>
+                            <div class="form-group row">
                                 <label for="bayar" class="col-lg-2 control-label">Bayar</label>
                                 <div class="col-lg-8">
                                     <input type="text" id="bayarrp" class="form-control">
                                 </div>
                             </div>
+                            <div class="box-footer">
+                                <button type="submit" class="btn btn-primary btn-sm btn-flat pull-right btn-simpan"><i class="fa fa-floppy-o"></i> Simpan Transaksi</button>
+                            </div>
                         </form>
                     </div>
                 </div>
-            </div>
-
-            <div class="box-footer">
-                <button type="submit" class="btn btn-primary btn-sm btn-flat pull-right btn-simpan"><i class="fa fa-floppy-o"></i> Simpan Transaksi</button>
             </div>
         </div>
     </div>
@@ -139,12 +148,13 @@
             serverSide: true,
             autoWidth: false,
             ajax: {
-                url: '{{ route('buydetail.data', $id) }}',
+                url: '{{ route('buydetail.data', $buy_id) }}',
             },
             columns: [
                 {data: 'DT_RowIndex', searchable: false, sortable: false},
+                {data: 'kode_produk'},
                 {data: 'nama_produk'},
-                {data: 'harga_produk_beli'},
+                {data: 'harga_beli'},
                 {data: 'jumlah'},
                 {data: 'subtotal'},
                 {data: 'aksi', searchable: false, sortable: false},
@@ -153,7 +163,9 @@
             bSort: false,
             paginate: false
         })
-
+        .on('draw.dt', function () {
+            loadForm($('#diskon').val());
+        });
         table2 = $('.table-produk').DataTable();
 
         $(document).on('input', '.quantity', function () {
@@ -174,17 +186,27 @@
             $.post(`{{ url('/buydetail') }}/${id}`, {
                     '_token': $('[name=csrf-token]').attr('content'),
                     '_method': 'put',
-                    'jumlah': jumlah
+                    'jumlah': jumlah,
                 })
                 .done(response => {
                     $(this).on('mouseout', function () {
-                        
+                        // $('.table-pembelian').DataTable().ajax.reload(() => loadForm($('#diskon').val()))
+                        table.ajax.reload(() => loadForm($('#diskon').val()));
                     });
                 })
                 .fail(errors => {
                     alert('Tidak dapat menyimpan data');
                     return;
                 });
+        });
+
+        //DISKON
+        $(document).on('input', '#diskon', function () {
+            if ($(this).val() == "") {
+                $(this).val(0).select();
+            }
+
+            loadForm($(this).val());
         });
 
         $('.btn-simpan').on('click', function () {
@@ -202,7 +224,7 @@
 
     function pilihProduk(id, kode) {
         $('#id_produk').val(id);
-        $('#nama_produk').val(kode);
+        $('#kode_produk').val(kode);
         hideProduk();
         tambahProduk();
     }
@@ -210,8 +232,9 @@
     function tambahProduk() {
         $.post('{{ route('buydetail.store') }}', $('.form-produk').serialize())
             .done(response => {
-                $('#nama_produk').focus();
-                table.ajax.reload(() => loadForm());
+                $('#kode_produk').focus();
+                // $('.table-pembelian').DataTable().ajax.reload(() => loadForm($('#diskon').val()))
+                table.ajax.reload(() => loadForm($('#diskon').val()));
             })
             .fail(errors => {
                 alert('Tidak dapat menyimpan data');
@@ -226,7 +249,8 @@
                     '_method': 'delete'
                 })
                 .done((response) => {
-                    table.ajax.reload(() => loadForm());
+                    // $('.table-pembelian').DataTable().ajax.reload(() => loadForm($('#diskon').val()))
+                    table.ajax.reload(() => loadForm($('#diskon').val()));
                 })
                 .fail((errors) => {
                     alert('Tidak dapat menghapus data');
@@ -235,11 +259,11 @@
         }
     }
 
-    function loadForm() {
+    function loadForm(diskon = 0) {
         $('#total').val($('.total').text());
         $('#total_item').val($('.total_item').text());
 
-        $.get(`{{ url('/buydetail/loadform') }}/${$('.total').text()}`)
+        $.get(`{{ url('/buydetail/loadform') }}/${diskon}/${$('.total').text()}`)
             .done(response => {
                 $('#totalrp').val('Rp. '+ response.totalrp);
                 $('#bayarrp').val('Rp. '+ response.bayarrp);

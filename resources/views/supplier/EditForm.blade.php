@@ -19,11 +19,6 @@
                 <label >Telepon</label>
                 <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" value="{{$data->telepon_supplier}}">
             </div>
-            <div class="form-group">
-                <label>Image</label>
-                <input type="file" value="" name="foto" class="form-control" id="foto" placeholder="Gambar" onchange="document.getElementById('e1output').src = window.URL.createObjectURL(this.files[0])">
-            </div>
-            <img id="e1output" src="{{asset('data_mekarsari/image/supplier/'.$data->foto_supplier)}}" width="200px" height="200px">
       </div>
     </div>
 </div>

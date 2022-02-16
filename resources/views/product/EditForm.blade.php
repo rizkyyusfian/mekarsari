@@ -12,6 +12,15 @@
                 <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" value="{{$data->nama_produk}}">
             </div>
             <div class="form-group">
+                <label >Kategori</label>
+                <select class="form-control" id='category_id' name='category_id'>
+                <option value="{{ $data->Category->id }}">{{ $data->Category->nama_kategori }}</option>
+                @foreach($cat as $c)
+                <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
+                @endforeach
+                </select>
+            </div>
+            <div class="form-group">
                 <label>Harga Beli</label>
                 <input type="number" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your phone number" value="{{$data->harga_produk_beli}}">
             </div>
@@ -20,26 +29,12 @@
                 <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your phone number" value="{{$data->harga_produk_jual}}">
             </div>
             <div class="form-group">
+                <label>Diskon (%)</label>
+                <input type="number" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="{{$data->diskon_produk}}">
+            </div>
+            <div class="form-group">
                 <label >Stok</label>
                 <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your stock" value="{{$data->stok_produk}}">
-            </div>
-            <div class="form-group">
-                <label >Supplier</label>
-                <select class="form-control" id='supplier_id' name='supplier_id'>
-                <option value="{{ $data->Supplier->id }}">{{ $data->Supplier->nama_supplier }}</option>
-                @foreach($sup as $s)
-                <option value="{{ $s->id }}">{{ $s->nama_supplier }}</option>
-                @endforeach
-                </select>
-            </div>
-            <div class="form-group">
-                <label >Kategori</label>
-                <select class="form-control" id='category_id' name='category_id'>
-                <option value="{{ $data->Category->id }}">{{ $data->Category->nama_kategori }}</option>
-                @foreach($cat as $c)
-                <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
-                @endforeach
-                </select>
             </div>
             <div class="form-group">
                 <label>Image</label>

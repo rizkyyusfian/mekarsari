@@ -18,7 +18,7 @@ class CreateBuysDetailTable extends Migration
             
             // $table->integer('buy_id');
             $table->unsignedBigInteger('buy_id');
-            $table->foreign('buy_id')->references('id')->on('buys');
+            $table->foreign('buy_id')->references('id')->on('buys')->onUpdate('cascade')->onDelete('cascade');
             
             // $table->integer('product_id');
             $table->unsignedBigInteger('product_id');
