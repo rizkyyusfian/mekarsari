@@ -102,7 +102,7 @@
                         {{-- <th width="5%">
                             <input type="checkbox" name="select_all" id="select_all">
                         </th> --}}
-                        <th width="5%">Id</th>
+                        <th width="5%">No</th>
                         <th width="10%">Kode</th>
                         <th>Nama</th>
                         <th>Kategori</th>

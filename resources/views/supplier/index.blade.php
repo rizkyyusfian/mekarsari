@@ -77,7 +77,7 @@
             <table class="table table-bordered" id="myTable">
                 <thead>
                     <tr style="text-align: center;">
-                        <th width="5%">Id</th>
+                        <th width="5%">No</th>
                         <th>Nama</th>
                         <th width="40%">Alamat</th>
                         <th>Telepon</th>
