@@ -11,7 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     {{-- <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"> --}}
 
-    <title>Mekar Sari</title>
+    <title>Mekar Sari | @yield('title')</title>
     <!-- Custom fonts for this template-->
     <link href="{{ asset('asset_backend/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
@@ -41,8 +41,8 @@
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    MS
+                <div class="sidebar-brand-icon">
+                    <img src="{{ asset('data_mekarsari/image/logo/logo.jpg')}}" alt="MK" width="50">
                 </div>
                 <div class="sidebar-brand-text mx-3">UD. MEKAR SARI</div>
             </a>

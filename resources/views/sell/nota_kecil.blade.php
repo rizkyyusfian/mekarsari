@@ -57,10 +57,8 @@
 <body onload="window.print()">
     <button class="btn-print" style="position: absolute; right: 1rem; top: rem;" onclick="window.print()">Print</button>
     <div class="text-center">
-        {{-- <h3 style="margin-bottom: 5px;">{{ strtoupper($setting->nama_perusahaan) }}</h3>
-        <p>{{ strtoupper($setting->alamat) }}</p> --}}
-        <h3 style="margin-bottom: 5px;">{{ strtoupper('Mekar Sari') }}</h3>
-        <p>{{ strtoupper('Jl. Prof. Dr. Ida Bagus Mantra No. 234, Ketewel, Kecamatan Sukawati Kabupaten Gianyar, Bali') }}</p>
+        <h3 style="margin-bottom: 5px;">{{ strtoupper($setting->nama_perusahaan) }}</h3>
+        <p>{{ strtoupper($setting->alamat) }}</p>
     </div>
     <br>
     <div>

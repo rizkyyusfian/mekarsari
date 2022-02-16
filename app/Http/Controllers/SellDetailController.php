@@ -6,6 +6,7 @@ use App\SellDetail;
 use App\Sell;
 use App\Customer;
 use App\Product;
+use App\Setting;
 use Illuminate\Http\Request;
 
 class SellDetailController extends Controller
@@ -19,7 +20,7 @@ class SellDetailController extends Controller
     {
         $produk = Product::orderBy('nama_produk')->get();
         $customer = Customer::orderBy('nama_customer')->get();
-        $diskon = 0; //Setting::first()->diskon ?? 0;
+        $diskon = Setting::first()->diskon ?? 0;
 
         // $sell_id = session('sellid');
         // $penjualan = Sell::find($sell_id);
