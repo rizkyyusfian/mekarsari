@@ -20,7 +20,7 @@ class SettingSeeder extends Seeder
             'email_perusahaan' => 'w.suaka@gmail.com',
             'tipe_nota' => 1, // Nota kecil
             'diskon' => 0,
-            'path_logo' => '/data_mekarsari/image/logo/logo.jpg',
+            'path_logo' => '/data_mekarsari/image/logo/logo.jpeg',
         ]);
     }
 }

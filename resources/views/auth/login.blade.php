@@ -10,7 +10,7 @@
                         <div class="text-center">
                             <div class="login-logo">
                                 <a href="{{ url('/') }}">
-                                    <img src="{{ asset('data_mekarsari/image/logo/logologin.jpeg')}}" alt="MK" width="250">
+                                    <img src="{{ asset('data_mekarsari/image/logo/logo.jpeg')}}" alt="MK" width="250">
                                 </a>
                             </div>
                             <h1 class="h4 text-gray-900 mb-4"><b>Login</b></h1>

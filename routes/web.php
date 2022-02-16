@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 
 //AUTH
 Auth::routes();
-Route::get('/home', 'HomeController@index')->name('home');
+// Route::get('/home', 'HomeController@index')->name('home');
 
 //ROUTE LAYOUT TEMPLATE
 Route::get('/layoutsadmin', function() {

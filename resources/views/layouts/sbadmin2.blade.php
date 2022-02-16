@@ -42,7 +42,7 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/">
                 <div class="sidebar-brand-icon">
-                    <img src="{{ asset('data_mekarsari/image/logo/logo.jpg')}}" alt="MK" width="50">
+                    <img src="{{ asset('data_mekarsari/image/logo/logosidebar.jpg')}}" alt="MK" width="50">
                 </div>
                 <div class="sidebar-brand-text mx-3">UD. MEKAR SARI</div>
             </a>
