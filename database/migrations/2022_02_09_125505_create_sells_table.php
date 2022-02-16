@@ -17,7 +17,7 @@ class CreateSellsTable extends Migration
             $table->id();
             
             // $table->integer('customer_id');
-            $table->unsignedBigInteger('customer_id');
+            $table->unsignedBigInteger('customer_id')->nullable();
             $table->foreign('customer_id')->references('id')->on('customers');
             
             $table->integer('total_item');

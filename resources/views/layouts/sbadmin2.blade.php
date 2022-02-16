@@ -131,6 +131,11 @@
                     <i class="fas fa-fw fa-cash-register"></i>
                     <span>Kasir</span></a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('transaksi.index') }}">
+                    <i class="fas fa-fw fa-cash-register"></i>
+                    <span>Transaksi Aktif</span></a>
+            </li>
             @can('access-permission')
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('report.index') }}">
