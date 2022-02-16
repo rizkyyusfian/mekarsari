@@ -72,16 +72,18 @@
             <table class="table table-bordered" id="myTable">
                 <thead>
                     <tr style="text-align: center;">
-                        <th width="5%">Id</th>
+                        <th width="5%">No</th>
                         <th>Nama</th>
                         <th>Foto</th>
                         <th width="15%"><i class="fa fa-cog"></i></th>
                     </tr>
                 </thead>
                 <tbody>
+                    @php $i = 0; @endphp
                     @foreach($data as $d)
+                    @php $i += 1; @endphp
                     <tr>
-                        <td>{{$d->id}}</td>
+                        <td>@php echo $i; @endphp</td>
                         <td st>{{$d->nama_kategori}}</td>
                         <td ><img src="{{asset('data_mekarsari/image/category/'.$d->foto_kategori)}}" height='40px'/></td>
                         <td>

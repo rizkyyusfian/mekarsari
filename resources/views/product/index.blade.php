@@ -115,10 +115,12 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @php $i = 0; @endphp
                     @foreach($data as $d)
+                    @php $i += 1; @endphp
                     <tr style="text-align: center;" id="tr_{{ $d->id }}">
                         {{-- <td><input type="checkbox" name="product_id[]" value="'{{$d->id}}'"></td> --}}
-                        <td>{{$d->id}}</td>
+                        <td>@php echo $i; @endphp</td>
                         <td><span class="badge  badge-success">{{$d->kode_produk}}</span></td>
                         <td>{{$d->nama_produk}}</td>
                         <td>{{$d->Category->nama_kategori}}</td>

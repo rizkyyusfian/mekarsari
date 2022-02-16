@@ -84,9 +84,11 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @php $i = 0; @endphp
                     @foreach($data as $d)
+                    @php $i += 1; @endphp
                     <tr>
-                        <td>{{$d->id}}</td>
+                        <td>@php echo $i; @endphp</td>
                         <td><span class="badge  badge-success">{{$d->kode_customer}}</span></td>
                         <td>{{$d->nama_customer}}</td>
                         <td>{{$d->alamat_customer}}</td>

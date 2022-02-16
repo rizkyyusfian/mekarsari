@@ -32,9 +32,11 @@
                         <th width="15%"><i class="fa fa-cog"></i></th>
                     </thead>
                     <tbody>
+                        @php $i = 0; @endphp
                         @foreach($buy as $b)
+                        @php $i += 1; @endphp
                         <tr style="text-align: center;" id="tr_{{ $b->id }}">
-                            <td>{{$b->id}}</td>
+                            <td>@php echo $i; @endphp</td>
                             <td>{{tanggal_indonesia($b->created_at, false)}}</td>
                             <td>{{$b->supplier->nama_supplier}}</td>
                             <td>{{format_uang($b->total_item)}}</td>

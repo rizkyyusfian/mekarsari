@@ -85,9 +85,11 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @php $i = 0; @endphp
                     @foreach($data as $d)
-                    <tr style="text-align: center;" id="tr_{{ $d->id }}">
-                        <td>{{$d->id}}</td>
+                    @php $i += 1; @endphp
+                    <tr>
+                        <td>@php echo $i; @endphp</td>
                         <td>{{$d->nama_supplier}}</td>
                         <td>{{$d->alamat_supplier}}</td>
                         <td>{{$d->telepon_supplier}}</td>

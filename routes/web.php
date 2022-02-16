@@ -87,5 +87,11 @@ Route::middleware(['auth'])->group(function(){
     //ROUTE PROFIL
     Route::get('/profil', 'UserController@profil')->name('user.profil');
     Route::post('/profil', 'UserController@updateProfil')->name('user.update_profil');
+
+    //ROUTE SETTING
+    Route::resource('/setting', 'SettingController')->except('show', 'update');
+    // Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
+    Route::get('/setting/first', 'SettingController@show')->name('setting.show');
+    Route::post('/setting', 'SettingController@update')->name('setting.update');
     
 });

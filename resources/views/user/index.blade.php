@@ -81,9 +81,11 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @php $i = 0; @endphp
                         @foreach($data as $d)
+                        @php $i += 1; @endphp
                         <tr>
-                            <td>{{$d->id}}</td>
+                            <td>@php echo $i; @endphp</td>
                             <td>{{$d->name}}</td>
                             <td>{{$d->email}}</td>
                             <td>
