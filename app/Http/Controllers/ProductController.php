@@ -114,7 +114,7 @@ class ProductController extends Controller
          $product->category_id = $request->get('category_id');
         //  $product->supplier_id = $request->get('supplier_id');
  
-         //EDIT FOTO
+        //EDIT FOTO
         $file=$request->file('foto');
         if(isset($file)) {
             $imgFolder = 'data_mekarsari/image/product';
@@ -124,8 +124,6 @@ class ProductController extends Controller
             $product->foto_produk=$imgFile;
         }
         $product->save();
- 
-         
  
          return redirect()->route('products.index')->with('status', 'Product Updated');
     }

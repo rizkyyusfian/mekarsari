@@ -9,7 +9,7 @@
         <div class="form-body">
             <div class="form-group">
                 <label >Nama</label>
-                <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" value="{{$data->nama_supplier}}">
+                <input type="text" class="form-control" id='nama' name='nama' placeholder="Type your name" value="{{$data->nama_kategori}}">
             </div>
             <div class="form-group">
                 <label>Image</label>
