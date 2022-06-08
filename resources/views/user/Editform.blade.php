@@ -8,12 +8,12 @@
         @method('PUT')
         <div class="form-body">
             <div class="form-group">
-                <label >Nama</label>
+                <label>Nama</label>
                 <input type="text" class="form-control" id='name' name='name' placeholder="Type your name" value="{{$data->name}}">
             </div>
             <div class="form-group">
                 <label>Email</label>
-                <input type="text" class="form-control" id='email' name='email' placeholder="Type your email" value="{{$data->email}}">
+                <input type="email" class="form-control" id='email' name='email' placeholder="Type your email" value="{{$data->email}}">
             </div>
             <div class="form-group">
                 <label >Password</label>

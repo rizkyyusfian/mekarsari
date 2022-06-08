@@ -1,8 +1,8 @@
 @extends('layouts.sbadmin2')
 
-{{-- @section('title')
+@section('title')
     Transaksi Penjualan
-@endsection --}}
+@endsection
 
 @push('css')
 <style>
@@ -33,11 +33,6 @@
     }
 </style>
 @endpush
-
-{{-- @section('breadcrumb')
-    @parent
-    <li class="active">Transaksi Penjaualn</li>
-@endsection --}}
 
 @section('content')
 <div class="row">

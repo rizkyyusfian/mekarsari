@@ -45,7 +45,7 @@ class SupplierController extends Controller
         $data->telepon_supplier = $request->get('telepon');
         $data->save();
 
-        return redirect()->route('suppliers.index')->with('status', 'Data Supplier Berhasil ditambahkan');
+        return redirect()->route('suppliers.index')->with('status', 'Data Supplier Berhasil Ditambahkan');
     }
 
     /**
@@ -85,7 +85,7 @@ class SupplierController extends Controller
 
         $supplier->save();
 
-        return redirect()->route('suppliers.index')->with('status', 'Supplier Updated');
+        return redirect()->route('suppliers.index')->with('status', 'Data Supplier Berhasil Diubah');
     }
 
     /**
@@ -96,14 +96,12 @@ class SupplierController extends Controller
      */
     public function destroy(Supplier $supplier)
     {
-        //DELETE FOTO
-        // $foto_supplier = DB::table('suppliers')->select('foto_supplier')->where('id', $supplier)->get();
-        // unlink('data_mekarsari/image/supplier/'.$foto_supplier);
-        $supplier->delete();
-        return redirect()->route('suppliers.index')->with('status', 'Supplier Deleted');
-
-        $msg = "Failed to delete data. Id used as Foreign Key";
-        return redirect()->route('suppliers.index')->with('error', $msg);
+        try {
+            $supplier->delete();
+            return redirect()->route('suppliers.index')->with('status', 'Data Supplier Berhasil Dihapus');    
+        } catch (\Throwable $th) {
+            return redirect()->route('suppliers.index')->with('error', 'Data Supplier Tidak Dapat Dihapus. Data Tercatat Dalam Transaksi'); 
+        }
     }
 
     public function EditForm(Request $request)

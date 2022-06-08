@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Buy;
+use App\Product;
 use App\Sell;
+use App\SellDetail;
 use Illuminate\Http\Request;
 use PDF;
+use DB;
 
 class ReportController extends Controller
 {
@@ -85,6 +88,15 @@ class ReportController extends Controller
         $pdf->setPaper('a4', 'potrait');
         
         return $pdf->stream('Laporan-pendapatan-'. date('Y-m-d-his') .'.pdf');
+    }
+    
+    public function product(Request $request)
+    {
+        // return $request->all();
+        $product = Product::all();
+        $bulan = $request->report_month;
+        $data = SellDetail::where('product_id', $request->report_product)->whereMonth('created_at', $request->report_month)->get();
+        return view('report.product', compact('data', 'product', 'bulan'));
     }
 
     /**

@@ -1,25 +1,37 @@
 @extends('layouts.sbadmin2')
 
-{{-- @section('title')
+@section('title')
     Laporan Pendapatan {{ tanggal_indonesia($tanggalAwal, false) }} s/d {{ tanggal_indonesia($tanggalAkhir, false) }}
-@endsection --}}
+@endsection
 
 @push('css')
 <link rel="stylesheet" href="{{ asset('/AdminLTE-2/bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css') }}">
 @endpush
 
-{{-- @section('breadcrumb')
-    @parent
-    <li class="active">Laporan</li>
-@endsection --}}
-
 @section('content')
+<h1 class="h3 mb-2 text-gray-800">Laporan Pendapatan</h1>
+@if (session('status'))
+    <div class="alert alert-success alert-dismissible" style="display: none;">{{ session('status') }}</div>
+@endif
+@if (session('error'))
+    <div class="alert alert-danger alert-dismissible" style="display: none;">{{ session('error') }}</div>
+@endif
 <div class="row">
     <div class="col-lg-12">
         <div class="box">
-            <div class="box-header with-border">
-                <button onclick="updatePeriode()" class="btn btn-info btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Ubah Periode</button>
-                <a href="{{ route('report.export_pdf', [$tanggalAwal, $tanggalAkhir]) }}" target="_blank" class="btn btn-success btn-xs btn-flat"><i class="fa fa-file-excel-o"></i> Export PDF</a>
+            <div class="row">
+                <div class="col-md-6 box-header with-border">
+                    <button onclick="updatePeriode()" class="btn btn-info btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Ubah Periode</button>
+                    <a href="{{ route('report.export_pdf', [$tanggalAwal, $tanggalAkhir]) }}" target="_blank" class="btn btn-success btn-xs btn-flat"><i class="fa fa-file-excel-o"></i> Export PDF</a>
+                </div>
+                <div class="col-md-6 box-header with-border text-right">
+                    {{-- <a href="{{ route('report.product') }}" class="btn btn-primary btn-xs btn-flat">Transaksi Setiap Produk</a> --}}
+                    <form role="form" method="POST" action="{{ route('report.product') }}">
+                        @csrf
+                        <input type="hidden" class="form-control" id="report_month" name="report_month" value="{{ \Carbon\Carbon::now()->month }}">
+                        <button type="submit" class="btn btn-primary btn-xs btn-flat">Transaksi Setiap Produk</button>
+                    </form>
+                </div>
             </div>
             <div class="box-body table-responsive">
                 <table class="table table-stiped table-bordered">

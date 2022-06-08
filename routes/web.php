@@ -76,6 +76,7 @@ Route::middleware(['auth'])->group(function(){
 
     //ROUTE LAPORAN
     Route::get('/report', 'ReportController@index')->name('report.index');
+    Route::post('/report/product', 'ReportController@product')->name('report.product');
     Route::get('/report/data/{awal}/{akhir}', 'ReportController@data')->name('report.data');
     Route::get('/report/pdf/{awal}/{akhir}', 'ReportController@exportPDF')->name('report.export_pdf');
 

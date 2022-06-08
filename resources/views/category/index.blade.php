@@ -6,18 +6,18 @@
 </style>
 @endpush
 
-{{-- @section('title')
+@section('title')
     Daftar Kategori
-@endsection --}}
+@endsection
 
 @section('content')
 <!-- Page Heading -->
 <h1 class="h3 mb-2 text-gray-800">Daftar Kategori</h1>
 @if (session('status'))
-    <div class="alert alert-success alert-dismissible" style="display: none;">{{ session('status') }}</div>
+    <div class="alert alert-success alert-dismissible" >{{ session('status') }}</div>
 @endif
 @if (session('error'))
-    <div class="alert alert-danger alert-dismissible" style="display: none;">{{ session('error') }}</div>
+    <div class="alert alert-danger alert-dismissible" >{{ session('error') }}</div>
 @endif
 <a href="#modalCreate" data-toggle='modal' class="btn btn-success btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Tambah Kategori</a><br><br>
 

@@ -17,7 +17,7 @@
             </div>
             <div class="form-group">
                 <label >Telepon</label>
-                <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" value="{{$data->telepon_customer}}">
+                <input type="number"  min="0" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" value="{{$data->telepon_customer}}">
             </div>
       </div>
     </div>

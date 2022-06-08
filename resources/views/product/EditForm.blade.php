@@ -22,19 +22,19 @@
             </div>
             <div class="form-group">
                 <label>Harga Beli</label>
-                <input type="number" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your phone number" value="{{$data->harga_produk_beli}}">
+                <input type="number"  min="0" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your phone number" value="{{$data->harga_produk_beli}}">
             </div>
             <div class="form-group">
                 <label>Harga Jual</label>
-                <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your phone number" value="{{$data->harga_produk_jual}}">
+                <input type="number"  min="0" class="form-control" id='hargajual' name='hargajual' placeholder="Type your phone number" value="{{$data->harga_produk_jual}}">
             </div>
             <div class="form-group">
                 <label>Diskon (%)</label>
-                <input type="number" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="{{$data->diskon_produk}}">
+                <input type="number"  min="0" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="{{$data->diskon_produk}}">
             </div>
             <div class="form-group">
                 <label >Stok</label>
-                <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your stock" value="{{$data->stok_produk}}">
+                <input type="number"  min="0" class="form-control" id='stok' name='stok' placeholder="Type your stock" value="{{$data->stok_produk}}">
             </div>
             <div class="form-group">
                 <label>Image</label>

@@ -6,18 +6,18 @@
 </style>
 @endpush
 
-{{-- @section('title')
+@section('title')
     Daftar Supplier
-@endsection --}}
+@endsection
 
 @section('content')
 <!-- Page Heading -->
 <h1 class="h3 mb-2 text-gray-800">Daftar Supplier</h1>
 @if (session('status'))
-    <div class="alert alert-success alert-dismissible" style="display: none;">{{ session('status') }}</div>
+    <div class="alert alert-success alert-dismissible" >{{ session('status') }}</div>
 @endif
 @if (session('error'))
-    <div class="alert alert-danger alert-dismissible" style="display: none;">{{ session('error') }}</div>
+    <div class="alert alert-danger alert-dismissible" >{{ session('error') }}</div>
 @endif
 <a href="#modalCreate" data-toggle='modal' class="btn btn-success btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Tambah Supplier</a><br><br>
 
@@ -40,11 +40,11 @@
                         </div>
                         <div class="form-group">
                             <label>Alamat</label>
-                            <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address"></textarea>
+                            <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address" required></textarea>
                         </div>
                         <div class="form-group">
                             <label >Telepon</label>
-                            <input type="number" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" required>
+                            <input type="number"  min="0" class="form-control" id='telepon' name='telepon' placeholder="Type your phone number" required>
                         </div>
                     </div>
                 </div>

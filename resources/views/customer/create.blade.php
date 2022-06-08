@@ -12,7 +12,7 @@
     </div>
     <div class="form-group">
       <label>Alamat</label>
-      <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address"></textarea>
+      <textarea class="form-control" rows="3" id='alamat' name='alamat' placeholder="Type your address" required></textarea>
     </div>
     <div class="form-group">
       <label >Telepon</label>

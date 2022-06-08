@@ -50,7 +50,7 @@ class CustomerController extends Controller
         $data->telepon_customer = $request->get('telepon');
         $data->save();
 
-        return redirect()->route('customers.index')->with('status', 'Data Customer Berhasil ditambahkan');
+        return redirect()->route('customers.index')->with('status', 'Data Pelanggan Berhasil Ditambahkan');
     }
 
     /**
@@ -90,7 +90,7 @@ class CustomerController extends Controller
 
         $customer->save();
 
-        return redirect()->route('customers.index')->with('status', 'Customer Updated');
+        return redirect()->route('customers.index')->with('status', 'Data Pelanggan Berhasil Diubah');
     }
 
     /**
@@ -101,11 +101,12 @@ class CustomerController extends Controller
      */
     public function destroy(Customer $customer)
     {
-        $customer->delete();
-        return redirect()->route('customers.index')->with('status', 'Customer Deleted');
-
-        $msg = "Failed to delete data. Id used as Foreign Key";
-        return redirect()->route('customers.index')->with('error', $msg);
+        try {
+            $customer->delete();
+            return redirect()->route('customers.index')->with('status', 'Data Pelanggan Berhasil Dihapus');
+        } catch (\Throwable $th) {
+            return redirect()->route('customers.index')->with('error', 'Data Pelanggan Tidak Dapat Dihapus. Data Tercatat Dalam Transaksi');
+        }
     }
 
     public function EditForm(Request $request)

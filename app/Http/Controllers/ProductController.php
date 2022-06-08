@@ -71,7 +71,7 @@ class ProductController extends Controller
     
         $data->save();
 
-        return redirect()->route('products.index')->with('status', 'Data Produk Berhasil ditambahkan');
+        return redirect()->route('products.index')->with('status', 'Data Produk Berhasil Ditambahkan');
     }
 
     /**
@@ -125,7 +125,7 @@ class ProductController extends Controller
         }
         $product->save();
  
-         return redirect()->route('products.index')->with('status', 'Product Updated');
+         return redirect()->route('products.index')->with('status', 'Data Produk Berhasil Diubah');
     }
 
     /**
@@ -136,11 +136,12 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        $product->delete();
-        return redirect()->route('products.index')->with('status', 'Product Deleted');
-
-        $msg = "Failed to delete data. Id used as Foreign Key";
-        return redirect()->route('products.index')->with('error', $msg);
+        try {
+            $product->delete();
+            return redirect()->route('products.index')->with('status', 'Data Produk Berhasil Dihapus');
+        } catch (\Throwable $th) {
+            return redirect()->route('products.index')->with('error', 'Data Produk Tidak Dapat Dihapus. Data Tercatat Dalam Transaksi');
+        }
     }
 
     public function EditForm(Request $request)

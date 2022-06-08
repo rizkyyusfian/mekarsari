@@ -6,18 +6,18 @@
 </style>
 @endpush
 
-{{-- @section('title')
+@section('title')
     Daftar Produk
-@endsection --}}
+@endsection
 
 @section('content')
 <!-- Page Heading -->
 <h1 class="h3 mb-2 text-gray-800">Daftar Produk</h1>
 @if (session('status'))
-    <div class="alert alert-success alert-dismissible" style="display: none;">{{ session('status') }}</div>
+    <div class="alert alert-success alert-dismissible" >{{ session('status') }}</div>
 @endif
 @if (session('error'))
-    <div class="alert alert-danger alert-dismissible" style="display: none;">{{ session('error') }}</div>
+    <div class="alert alert-danger alert-dismissible" >{{ session('error') }}</div>
 @endif
 <a href="#modalCreate" data-toggle='modal' class="btn btn-success btn-xs btn-flat"><i class="fa fa-plus-circle"></i> Tambah Produk</a><br><br>
 
@@ -40,7 +40,7 @@
                         </div>
                         <div class="form-group">
                             <label >Kategori</label>
-                            <select class="form-control" id='category_id' name='category_id'>
+                            <select class="form-control" id='category_id' name='category_id' required>
                             <option value="">Choose</option>
                             @foreach($cat as $c)
                             <option value="{{ $c->id }}">{{ $c->nama_kategori }}</option>
@@ -49,19 +49,19 @@
                         </div>
                         <div class="form-group">
                             <label>Harga Beli</label>
-                            <input type="number" class="form-control" id='hargabeli' name='hargabeli' placeholder="Type your buy price" required>
+                            <input type="number" class="form-control"  min="0" id='hargabeli' name='hargabeli' placeholder="Type your buy price" required>
                         </div>
                         <div class="form-group">
                             <label>Harga Jual</label>
-                            <input type="number" class="form-control" id='hargajual' name='hargajual' placeholder="Type your sell price" required>
+                            <input type="number" class="form-control"  min="0" id='hargajual' name='hargajual' placeholder="Type your sell price" required>
                         </div>
                         <div class="form-group">
                             <label>Diskon (%)</label>
-                            <input type="number" class="form-control" id='diskon' name='diskon' placeholder="Type your diskon" value="0">
+                            <input type="number" class="form-control" min="0" id='diskon' name='diskon' placeholder="Type your diskon" value="0" required>
                         </div>
                         <div class="form-group">
                             <label >Stok</label>
-                            <input type="number" class="form-control" id='stok' name='stok' placeholder="Type your phone number" required>
+                            <input type="number"  min="0" class="form-control" id='stok' name='stok' placeholder="Type your phone number" required>
                         </div>
                         <div class="form-group">
                             <label>Foto</label>

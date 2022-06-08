@@ -1,13 +1,8 @@
 @extends('layouts.sbadmin2')
 
-{{-- @section('title')
+@section('title')
     Dashboard
-@endsection --}}
-
-{{-- @section('breadcrumb')
-    @parent
-    <li class="active">Dashboard</li>
-@endsection --}}
+@endsection
 
 @section('content')
 <!-- Small boxes (Stat box) -->

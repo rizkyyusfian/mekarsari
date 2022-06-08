@@ -5,8 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Laporan Pendapatan</title>
-
-    <link rel="stylesheet" href="{{ asset('/AdminLTE-2/bower_components/bootstrap/dist/css/bootstrap.min.css') }}">
+    <style>
+        table td {
+            /* font-family: Arial, Helvetica, sans-serif; */
+            font-size: 14px;
+        }
+        table.data td,
+        table.data th {
+            border: 1px solid #ccc;
+            padding: 5px;
+        }
+        table.data {
+            border-collapse: collapse;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+    </style>
 </head>
 <body>
     <h3 class="text-center">Laporan Pendapatan</h3>
@@ -16,7 +34,7 @@
         Tanggal {{ tanggal_indonesia($akhir, false) }}
     </h4>
 
-    <table class="table table-striped">
+    <table class="data" width="100%">
         <thead>
             <tr>
                 <th width="5%">No</th>

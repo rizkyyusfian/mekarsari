@@ -6,14 +6,9 @@
 </style>
 @endpush
 
-{{-- @section('title')
+@section('title')
     Daftar User
-@endsection --}}
-
-{{-- @section('breadcrumb')
-    @parent
-    <li class="active">Daftar User</li>
-@endsection --}}
+@endsection
 
 @section('content')
 <!-- Page Heading -->
@@ -41,19 +36,19 @@
                     <div class="form-body">
                         <div class="form-group">
                             <label >Nama</label>
-                            <input type="text" class="form-control" id='name' name='name' placeholder="Type your name">
+                            <input type="text" class="form-control" id='name' name='name' placeholder="Type your name" required>
                         </div>
                         <div class="form-group">
                             <label>Email</label>
-                            <input type="text" class="form-control" id='email' name='email' placeholder="Type your email">
+                            <input type="email" class="form-control" id='email' name='email' placeholder="Type your email" required>
                         </div>
                         <div class="form-group">
                             <label >Password</label>
-                            <input type="password" class="form-control" id='password' name='password' placeholder="Type your Passoword">
+                            <input type="password" class="form-control" id='password' name='password' placeholder="Type your Passoword" required>
                         </div>
                         <div class="form-group">
                             <label >Konfirmasi Password</label>
-                            <input type="password" class="form-control" id='confirmpassword' name='confirmpassword' placeholder="Type your Password">
+                            <input type="password" class="form-control" id='confirmpassword' name='confirmpassword' placeholder="Type your Password" required>
                             <span id='message'></span>
                         </div>
                   </div>

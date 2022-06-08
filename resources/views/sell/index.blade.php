@@ -1,15 +1,17 @@
 @extends('layouts.sbadmin2')
 
-{{-- @section('title')
+@section('title')
     Daftar Penjualan
-@endsection --}}
-
-{{-- @section('breadcrumb')
-    @parent
-    <li class="active">Daftar Penjualan</li>
-@endsection --}}
+@endsection
 
 @section('content')
+<h1 class="h3 mb-2 text-gray-800">Daftar Penjualan</h1>
+@if (session('status'))
+    <div class="alert alert-success alert-dismissible" >{{ session('status') }}</div>
+@endif
+@if (session('error'))
+    <div class="alert alert-danger alert-dismissible" >{{ session('error') }}</div>
+@endif
 <div class="row">
     <div class="col-lg-12">
         <div class="box">

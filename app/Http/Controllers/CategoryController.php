@@ -51,7 +51,7 @@ class CategoryController extends Controller
         $data->foto_kategori=$imgFile;
         $data->save();
 
-        return redirect()->route('categories.index')->with('status', 'Data Category Berhasil ditambahkan');
+        return redirect()->route('categories.index')->with('status', 'Data Kategori Berhasil Ditambahkan');
     }
 
     /**
@@ -88,16 +88,16 @@ class CategoryController extends Controller
         $category->nama_kategori=$request->get('nama');
 
         //EDIT FOTO
-        $file=$request->file('foto');
-        $imgFolder = 'data_mekarsari/image/category';
-        $extension = $request->file('foto')->extension();
-        $imgFile=time()."_".$request->get('nama').".".$extension;
-        $file->move($imgFolder,$imgFile);
-        $category->foto_kategori=$imgFile;
-
+        if($request->has($request->file('foto'))) {
+            $file=$request->file('foto');
+            $imgFolder = 'data_mekarsari/image/category';
+            $extension = $request->file('foto')->extension();
+            $imgFile=time()."_".$request->get('nama').".".$extension;
+            $file->move($imgFolder,$imgFile);
+            $category->foto_kategori=$imgFile;
+        }
         $category->save();
-
-        return redirect()->route('categories.index')->with('status', 'Category Updated');
+        return redirect()->route('categories.index')->with('status', 'Data Kategori Berhasil Diubah');
     }
 
     /**
@@ -108,11 +108,12 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        $category->delete();
-        return redirect()->route('categories.index')->with('status', 'Category Deleted');
-
-        $msg = "Failed to delete data. Id used as Foreign Key";
-        return redirect()->route('categories.index')->with('error', $msg);
+        try {
+            $category->delete();
+            return redirect()->route('categories.index')->with('status', 'Data Kategori Berhasil Dihapus');
+        } catch (\Throwable $th) {
+            return redirect()->route('categories.index')->with('error', 'Data Kategori Tidak Dapat Dihapus. Hapus Data Produk Yang Bersangkutan');
+        }
     }
 
     public function EditForm(Request $request)
